@@ -69,8 +69,7 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
 }
 .masthead a { text-decoration: none; color: var(--muted); font-size: 15.5px; }
 .masthead a:hover { color: var(--accent); }
-.masthead .brand { color: var(--heading); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
-.masthead-nav { display: flex; gap: 22px; }
+.masthead-nav { display: flex; gap: 22px; margin-left: auto; }
 
 .title-band { background-color: var(--title-bg); padding: 48px 0 36px; }
 .title-band h1 {
@@ -320,7 +319,6 @@ def render():
 <body id="top">
   <header class="masthead">
     <div class="col masthead-inner">
-      <a class="brand" href="#top">Sriram Murali</a>
       <nav class="masthead-nav">
         <a href="https://github.com/smurali12/overengineering-coding-harnesses">GitHub</a>
       </nav>
