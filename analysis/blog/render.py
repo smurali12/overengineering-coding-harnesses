@@ -296,9 +296,9 @@ def render():
     lines = source.splitlines()
     title = lines[0].lstrip("# ").strip()
     rest = "\n".join(lines[1:]).strip()
-    summary_para, sections_md = rest.split("\n\n", 1)
+    summary_md, sections_md = re.split(r"\n\n(?=## )", rest, maxsplit=1)
 
-    summary_html = markdown.markdown(summary_para, extensions=["tables"])
+    summary_html = markdown.markdown(summary_md, extensions=["tables"])
     sections_html = markdown.markdown(sections_md, extensions=["tables"])
     sections_html = re.sub(r'<p><img alt="([^"]*)" src="([^"]+)"\s*/?></p>', figure, sections_html)
     assert sections_html.count("<figure>") == 6, f"Expected 6 figures, found {sections_html.count('<figure>')}"
@@ -320,7 +320,7 @@ def render():
   <header class="masthead">
     <div class="col masthead-inner">
       <nav class="masthead-nav">
-        <a href="https://github.com/smurali12/overengineering-coding-harnesses">GitHub</a>
+        <a href="https://github.com/smurali12/overengineering-coding-harnesses" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
