@@ -32,19 +32,3 @@ None of these call a model or need Docker.
 | 6 | Open-weight models, local suite | [tb_ablation_local](tb_ablation_local) | `tb_ablation_local/jobs` | [tb_ablation_local/results.csv](tb_ablation_local/results.csv) |
 
 Each Harbor trial folder (`jobs/<model>__<config>__<task>/<trial>/`) holds the agent trajectory (`agent/`), the verifier output (`verifier/`), the files the agent left in the workspace (`artifacts/`), and Harbor's config and result. Native Codex trials also keep the CLI's own session log under `agent/sessions/`.
-
-## What is not here
-
-- **Raw records:** the raw trajectories for the custom Sol runs, the Sol / Luna native Codex runs and the OpenCode runs are not in this repository. Their per-run records are in the tables above, and [RUNS.csv](RUNS.csv) marks them as not included.
-- **Large workspace files:** six workspace tarballs over 10 MB, which are copies of task data left in `/tmp`, are listed in [RUNS_omitted_artifacts.csv](RUNS_omitted_artifacts.csv) rather than committed.
-- **Runs outside the post:** Gemini, MIT Parley, long-horizon and OLMo runs are not included. The six R1-distill runs in `tb_ablation_local/jobs` are a same-base diagnostic from that study's report, not part of Figure 6.
-
-## Run records were sanitized
-
-- **Paths:** local paths are replaced with `<repo>` / `<home>` / `<project>`, and the local username with `<user>`.
-- **Codex account fields:** in the session logs, the account fields `creator_user_id`, `creator_account_id`, `plan_type` and `rate_limits` read `[redacted]`.
-- **Unchanged:** model outputs, commands, verifier results and token counts are untouched.
-
-## Rerunning the agents
-
-Rerunning needs Harbor 0.28.0, Docker, the Terminal-Bench 4.1 tasks and subscription logins for the CLIs. Each harness folder's README gives its entry points. Model names are recorded exactly as the runs reported them.
