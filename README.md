@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | 1–2 | Custom harness, Claude | [tb_ablation](tb_ablation) (`ablation_agent.py`, `experiments/`) | `tb_ablation/jobs` | [all_attempts.csv](analysis/data/all_attempts.csv) |
 | 1–2 | Custom harness, GPT-6.3 Astra | [tb_ablation_codex](tb_ablation_codex) (imports two files from [tb_ablation_gemini](tb_ablation_gemini)) | `tb_ablation_codex/jobs` | same |
-| 1 | Custom harness, GPT-6 / 6.2 Sol | not included | `tb_ablation_openai/jobs` | [tb_ablation_openai/results.csv](tb_ablation_openai/results.csv) |
+| 1 | Custom harness, GPT-6 / 6.2 Sol | [tb_ablation_openai](tb_ablation_openai) | `tb_ablation_openai/jobs` | [tb_ablation_openai/results.csv](tb_ablation_openai/results.csv) |
 | 3 | Component ablations, Claude | [tb_ablation](tb_ablation) | `tb_ablation/jobs` | [t02_component_grid.csv](analysis/tables/t02_component_grid.csv), [t06_haiku_minimal.csv](analysis/tables/t06_haiku_minimal.csv) |
 | 4 | Native Codex CLI, Astra / Terra / Luna | [tb_native](tb_native) | `tb_native/jobs` | [native-codex-combined](analysis/native-codex-combined) |
 | 4 | Native Codex CLI, Sol / Luna (incl. the instruction × tool factorial) | [tb_native](tb_native) | `tb_native/jobs` | [native-codex-sol-luna](analysis/native-codex-sol-luna), [native-codex-components](analysis/native-codex-components) |
