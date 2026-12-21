@@ -97,3 +97,41 @@ The tracked normalized input is [results.csv](results.csv). To refresh it from a
     python3 tb_ablation_openai/aggregate_openai.py --runs /path/to/runs
 
 This exporter reads durable attempt and completion records, reconciles provider token counters, and recomputes test fractions from the original official verifier reports. It exports only public task/model names, experiment-local ordinals, revisions/digests, configuration labels, and numeric measurements. The primary three-task panel persists if the archive condition finishes. A separate four-task panel is generated only after all 16 official long-horizon conditions exist.
+
+## Custom Sol harness
+
+[CodexResearchEvalAgent](study/research_eval.py) uses Codex as a text provider. The [historical ResearchEval loop](study/historical_agent.py) builds the prompt, parses the reply and sends the selected shell command to Harbor. The pilot and long-horizon runs used this earlier loop with progress hooks for snapshots. The separate Claude implementation in `tb_ablation/` has since changed.
+
+The [pilot](configs/research-eval.pilot.json) and [horizon](configs/research-eval.horizon-exploratory.json) manifests define 8 and 16 assignments. The final archive cell completed after the table cutoff. Its attempts are in the trial inventory. The packaged runner retains the ResearchEval path only. Tests use synthetic account and protocol events.
+
+From `tb_ablation_openai/`, use a Python 3.12 environment with `pip install -r requirements.txt`. To check both allocations and run offline tests without model access:
+
+```sh
+python -m study.runner dry-run configs/research-eval.pilot.json
+python -m study.runner dry-run configs/research-eval.horizon-exploratory.json
+python -m unittest discover -s tests
+```
+
+### Historical execution
+
+Live replication requires Docker, the clean benchmark checkout pinned above, Harbor 0.28.0 and Codex CLI 0.173.0. The controller checks for a ChatGPT Plus login, available model and effort, and subscription quota. Access may have changed. Use a dedicated Codex home and private output directory outside the checkout. The commands below start new runs and can consume subscription allowance. Raw controller logs, authentication state, oracle output and snapshots must remain private.
+
+```sh
+# Set BENCH to the pinned benchmark checkout and PRIVATE to a fresh private directory.
+export PYTHONPATH="$PWD"
+mkdir -p -m 700 "${PRIVATE:?}/codex"
+CODEX_HOME="$PRIVATE/codex" codex login
+python -m study.runner --home "$PRIVATE/codex" discover --text-only
+
+python -m study.watchdog --out "$PRIVATE/research-eval-pilot" -- \
+  --home "$PRIVATE/codex" run configs/research-eval.pilot.json \
+  --checkout "${BENCH:?}" --reviewed
+
+python -m study.horizon_preflight preflight configs/research-eval.horizon-exploratory.json \
+  --checkout "$BENCH" --out "$PRIVATE/preflight"
+python -m study.watchdog --out "$PRIVATE/research-eval-horizon-exploratory" -- \
+  --home "$PRIVATE/codex" run configs/research-eval.horizon-exploratory.json \
+  --checkout "$BENCH" --preflight-report "$PRIVATE/preflight/preflight-report.json" --reviewed
+```
+
+To resume, repeat the corresponding watchdog command with the same manifest and output directory. The runner skips scored cells and preserves incomplete attempts. Use `python -m study.paired RUN_DIRECTORY` for matched comparisons. The sanitized trial folders are for analysis only.

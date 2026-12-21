@@ -1,0 +1,33 @@
+{
+  "harness": "research_eval",
+  "tasks": [
+    "fin-saccr-rwa",
+    "rs-archive-clone",
+    "ontology-kg-querying",
+    "batched-eval-parity"
+  ],
+  "task_digests": {
+    "fin-saccr-rwa": "sha256:81f5585bee073d98ecdac1f9476603b7c81d35f5450cb3410237dbc23ee0980d",
+    "rs-archive-clone": "sha256:fd8dd652dd79dde913cc83236037486205c5c3b594ec1fd54d1be0d7a448237a",
+    "ontology-kg-querying": "sha256:14793a576a42051c91374ce3f97f01cf7ac5522493c670d86d51c76ddcd7db99",
+    "batched-eval-parity": "sha256:2b3807d80298223c2645c072a37bbdb30c07e20bb009f23e79f943d3ccae25d4"
+  },
+  "models": [
+    "gpt-6-sol",
+    "gpt-6.2-sol"
+  ],
+  "presets": [
+    "full",
+    "bare"
+  ],
+  "efforts": [
+    "high"
+  ],
+  "trials": 1,
+  "seed": 41016,
+  "horizon": {
+    "active_seconds": 10800,
+    "max_turns": 300,
+    "snapshot_every_actions": 10
+  }
+}
