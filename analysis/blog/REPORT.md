@@ -30,7 +30,7 @@ We attempted to test this on existing open-source harnesses such as Codex and Op
 
 ![](figures/native_codex.png)
 
-There was no noticeable difference between full and bare conditions for the Codex harness, with 27% fewer tokens for the bare harness. Full never launched a subagent. As with our harness, nearly all of the savings (97%) were input re-read from cache. Splitting the bundle on Sol and Luna, the base instructions accounted for 68% of the token gap and the auxiliary tools for 32%. The one behavior the instructions visibly drove was batching multiple tool operations into one call.
+There was no noticeable difference between full and bare conditions for the Codex harness, with 27% fewer tokens for the bare harness. As with our harness, nearly all of the savings (97%) were input re-read from cache. Splitting the bundle on Sol and Luna, the base instructions accounted for 68% of the token gap and the auxiliary tools for 32%. The one behavior the instructions visibly drove was batching multiple tool operations into one call.
 
 We then ablated certain portions of the instructions from the OpenCode system prompt and saw that removing behavioral clauses, such as blocker recovery and mistake correction, still preserved correctness while lowering token usage, but removing parallel tool-calling guidance forced sequential calls and increased tokens (Figure 5). This showed us that while general behavioral instructions are redundant on newer models, cues that result in efficient tool execution remain useful.
 
