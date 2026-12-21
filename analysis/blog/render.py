@@ -337,8 +337,8 @@ def render():
     <div class="col byline-grid">
       <div>
         <h3>Authors</h3>
-        <p><a href="https://github.com/smurali12">Sriram Murali</a></p>
-        <p><a href="https://github.com/mohammad0612">Mohammad Islam</a></p>
+        <p><a href="https://www.linkedin.com/in/sriramurali">Sriram Murali</a></p>
+        <p><a href="https://www.linkedin.com/in/mohammadaislam/">Mohammad Islam</a></p>
       </div>
       <div>
         <h3>Affiliations</h3>
