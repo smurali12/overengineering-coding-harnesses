@@ -159,6 +159,7 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
   color: var(--accent);
 }
 .tldr p { margin: 0; }
+.tldr p + p { margin-top: 12px; }
 
 .article-body figure { margin: 26px 0 30px; width: 100%; }
 .article-body figure img { display: block; width: 100%; height: auto; }
@@ -296,7 +297,8 @@ def render():
     lines = source.splitlines()
     title = lines[0].lstrip("# ").strip()
     rest = "\n".join(lines[1:]).strip()
-    summary_para, sections_md = rest.split("\n\n", 1)
+    summary_para, sections_md = rest.split("\n\n## ", 1)
+    sections_md = "## " + sections_md
 
     summary_html = markdown.markdown(summary_para, extensions=["tables"])
     sections_html = markdown.markdown(sections_md, extensions=["tables"])
