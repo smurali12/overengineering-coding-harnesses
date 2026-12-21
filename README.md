@@ -2,7 +2,7 @@
 
 Code, data and agent runs behind the blog post. The post compares a **full** coding-agent harness (upfront plan, behavioral tips, verification gate) with a **bare** one (task plus shell) on Terminal-Bench 4.1, in production harnesses (Codex CLI, OpenCode), and on open-weight models from before and after RL post-training.
 
-- **Read the post:** [analysis/blog/REPORT.md](analysis/blog/REPORT.md), or open [analysis/blog/report.html](analysis/blog/report.html) offline.
+- **Read the post:** https://smurali12.github.io/overengineering-coding-harnesses/ (source: [analysis/blog/REPORT.md](analysis/blog/REPORT.md); offline copy: [analysis/blog/report.html](analysis/blog/report.html)).
 - **How each number was computed:** [analysis/blog/METHODS.md](analysis/blog/METHODS.md).
 - **Every agent run, and where its raw record lives:** [RUNS.csv](RUNS.csv).
 

@@ -322,7 +322,7 @@ def render():
     <div class="col masthead-inner">
       <a class="brand" href="#top">Sriram Murali</a>
       <nav class="masthead-nav">
-        <a href="https://github.com/smurali12">GitHub</a>
+        <a href="https://github.com/smurali12/overengineering-coding-harnesses">GitHub</a>
       </nav>
     </div>
   </header>
@@ -363,6 +363,7 @@ def render():
 </html>
 """
     (HERE / "report.html").write_text(page)
+    (HERE.parents[1] / "index.html").write_text(page)  # GitHub Pages root
 
 
 if __name__ == "__main__":
