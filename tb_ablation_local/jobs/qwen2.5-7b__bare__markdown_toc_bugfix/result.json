@@ -1,0 +1,38 @@
+{
+  "model": "qwen2.5-7b",
+  "era": "pre_rl",
+  "config": "bare",
+  "task": "markdown_toc_bugfix",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 351.66,
+  "usage": {
+    "prompt_tokens": 16973,
+    "completion_tokens": 1526,
+    "reasoning_chars": 0,
+    "cache_n_total": 14674,
+    "calls": 15,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 6,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [],
+  "failed_tests": [
+    "test_basic_passes",
+    "test_ignores_fenced_code_blocks",
+    "test_slugify_punctuation_and_hyphens",
+    "test_duplicate_headings_disambiguated",
+    "test_trailing_hashes_and_empty",
+    "test_requires_space_after_hashes"
+  ],
+  "pytest_output": "[Title](#title)\nE     ? ++\nE     +   - [not a heading](#not-a-heading)\nE     +    - [also not](#also-not)\nE     +   - [tilde comment](#tilde-comment)...\nE     \nE     ...Full output truncated (3 lines hidden), use '-vv' to show\n_____________________ test_slugify_punctuation_and_hyphens _____________________\n/tests/test_outputs.py:19: in test_slugify_punctuation_and_hyphens\n    assert generate_toc(md) == \"  - [What's New: v2.0 & Beyond!](#whats-new-v20-beyond)\\n    - [API -- Reference](#api-reference)\"\nE   assert \"   - [What's...-reference)\\n\" == \"  - [What's ...pi-reference)\"\nE     \nE     -   - [What's New: v2.0 & Beyond!](#whats-new-v20-beyond)\nE     +    - [What's New: v2.0 & Beyond!](#what's-new:-v2.0-&-beyond!)\nE     ? +                                      +     +   + ++       +\nE     -     - [API -- Reference](#api-reference)\nE     +     - [API -- Reference](#api----reference)\nE     ?                               +++          +\n____________________ test_duplicate_headings_disambiguated _____________________\n/tests/test_outputs.py:24: in test_duplicate_headings_disambiguated\n    assert generate_toc(md) == (\nE   AssertionError: assert '  - [Overvie...up](#setup)\\n' == '- [Overview]...up](#setup-2)'\nE     \nE     - - [Overview](#overview)\nE     +   - [Overview](#overview)\nE     ? ++\nE     -   - [Setup](#setup)\nE     +    - [Setup](#setup)\nE     ? +...\nE     \nE     ...Full output truncated (8 lines hidden), use '-vv' to show\n________________________ test_trailing_hashes_and_empty ________________________\n/tests/test_outputs.py:34: in test_trailing_hashes_and_empty\n    assert generate_toc(\"## Section Two ##\\n\") == \"  - [Section Two](#section-two)\"\nE   AssertionError: assert '   - [Sectio...ion-two-##)\\n' == '  - [Section...#section-two)'\nE     \nE     -   - [Section Two](#section-two)\nE     +    - [Section Two ##](#section-two-##)\nE     ? +                +++              +++ +\n_______________________ test_requires_space_after_hashes _______________________\n/tests/test_outputs.py:39: in test_requires_space_after_hashes\n    assert generate_toc(md) == \"- [Valid Heading](#valid-heading)\"\nE   AssertionError: assert '  - [Valid H...id-heading)\\n' == '- [Valid Hea...alid-heading)'\nE     \nE     - - [Valid Heading](#valid-heading)\nE     +   - [Valid Heading](#valid-heading)\nE     ? ++                                 +\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_basic_passes - AssertionError: ========...\nFAILED ../tests/test_outputs.py::test_ignores_fenced_code_blocks - AssertionE...\nFAILED ../tests/test_outputs.py::test_slugify_punctuation_and_hyphens - asser...\nFAILED ../tests/test_outputs.py::test_duplicate_headings_disambiguated - Asse...\nFAILED ../tests/test_outputs.py::test_trailing_hashes_and_empty - AssertionEr...\nFAILED ../tests/test_outputs.py::test_requires_space_after_hashes - Assertion...\n============================== 6 failed in 0.23s ===============================\n\n"
+}

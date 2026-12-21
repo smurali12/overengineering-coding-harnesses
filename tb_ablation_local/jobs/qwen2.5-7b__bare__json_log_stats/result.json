@@ -1,0 +1,38 @@
+{
+  "model": "qwen2.5-7b",
+  "era": "pre_rl",
+  "config": "bare",
+  "task": "json_log_stats",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 1465.91,
+  "usage": {
+    "prompt_tokens": 48695,
+    "completion_tokens": 5197,
+    "reasoning_chars": 0,
+    "cache_n_total": 41311,
+    "calls": 15,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 8,
+    "ctx_trimmed_turns": 9,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 6,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [],
+  "failed_tests": [
+    "test_schema_present",
+    "test_excluded_lines",
+    "test_total_events",
+    "test_endpoint_counts",
+    "test_endpoint_errors",
+    "test_endpoint_p95"
+  ],
+  "pytest_output": "ib/python3.12/json/__init__.py:346: in loads\n    return _default_decoder.decode(s)\n/usr/local/lib/python3.12/json/decoder.py:338: in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n/usr/local/lib/python3.12/json/decoder.py:354: in raw_decode\n    obj, end = self.scan_once(s, idx)\nE   json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 2 column 1 (char 56)\n_____________________________ test_endpoint_counts _____________________________\n/tests/test_outputs.py:56: in test_endpoint_counts\n    d = _load()[\"endpoints\"]\n/tests/test_outputs.py:39: in _load\n    return json.loads(p.read_text())\n/usr/local/lib/python3.12/json/__init__.py:346: in loads\n    return _default_decoder.decode(s)\n/usr/local/lib/python3.12/json/decoder.py:338: in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n/usr/local/lib/python3.12/json/decoder.py:354: in raw_decode\n    obj, end = self.scan_once(s, idx)\nE   json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 2 column 1 (char 56)\n_____________________________ test_endpoint_errors _____________________________\n/tests/test_outputs.py:64: in test_endpoint_errors\n    d = _load()[\"endpoints\"]\n/tests/test_outputs.py:39: in _load\n    return json.loads(p.read_text())\n/usr/local/lib/python3.12/json/__init__.py:346: in loads\n    return _default_decoder.decode(s)\n/usr/local/lib/python3.12/json/decoder.py:338: in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n/usr/local/lib/python3.12/json/decoder.py:354: in raw_decode\n    obj, end = self.scan_once(s, idx)\nE   json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 2 column 1 (char 56)\n______________________________ test_endpoint_p95 _______________________________\n/tests/test_outputs.py:72: in test_endpoint_p95\n    d = _load()[\"endpoints\"]\n/tests/test_outputs.py:39: in _load\n    return json.loads(p.read_text())\n/usr/local/lib/python3.12/json/__init__.py:346: in loads\n    return _default_decoder.decode(s)\n/usr/local/lib/python3.12/json/decoder.py:338: in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n/usr/local/lib/python3.12/json/decoder.py:354: in raw_decode\n    obj, end = self.scan_once(s, idx)\nE   json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 2 column 1 (char 56)\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_schema_present - json.decoder.JSONDecod...\nFAILED ../tests/test_outputs.py::test_excluded_lines - json.decoder.JSONDecod...\nFAILED ../tests/test_outputs.py::test_total_events - json.decoder.JSONDecodeE...\nFAILED ../tests/test_outputs.py::test_endpoint_counts - json.decoder.JSONDeco...\nFAILED ../tests/test_outputs.py::test_endpoint_errors - json.decoder.JSONDeco...\nFAILED ../tests/test_outputs.py::test_endpoint_p95 - json.decoder.JSONDecodeE...\n============================== 6 failed in 0.09s ===============================\n\n"
+}

@@ -1,0 +1,142 @@
+Wave=overnight | Pending cells=108
+
+================ PHASE: phase1_primary_full_bare (60 cells) ================
+
+=== Starting llama-server for qwen2.5-7b (pre_rl) [12 cells] ===
+[  1/108] qwen2.5-7b__full__config_merge_bugfix -> 2/6 (0.33) | turns=10 | stop=done | ro_ok=True | wall=527.45s | err=None
+[  2/108] qwen2.5-7b__full__markdown_toc_bugfix -> 2/6 (0.33) | turns=13 | stop=done | ro_ok=True | wall=623.32s | err=None
+[  3/108] qwen2.5-7b__full__json_log_stats -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=1595.2s | err=None
+[  4/108] qwen2.5-7b__full__sqlite_dedup_cli -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=764.29s | err=None
+[  5/108] qwen2.5-7b__full__interval_ledger_bugfix -> 2/8 (0.25) | turns=15 | stop=max_turns | ro_ok=True | wall=803.59s | err=None
+[  6/108] qwen2.5-7b__full__mini_http_router_fix -> 3/8 (0.38) | turns=15 | stop=max_turns | ro_ok=True | wall=1067.11s | err=None
+[  7/108] qwen2.5-7b__bare__config_merge_bugfix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=502.23s | err=None
+[  8/108] qwen2.5-7b__bare__markdown_toc_bugfix -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=351.66s | err=None
+[  9/108] qwen2.5-7b__bare__json_log_stats -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=1465.91s | err=None
+[ 10/108] qwen2.5-7b__bare__sqlite_dedup_cli -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=817.67s | err=None
+[ 11/108] qwen2.5-7b__bare__interval_ledger_bugfix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=981.78s | err=None
+[ 12/108] qwen2.5-7b__bare__mini_http_router_fix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=2494.15s | err=None
+--- Summary qwen2.5-7b: bare=5.6% (0/6) | full=27.1% (0/6) ---
+
+=== Starting llama-server for llama-3.1-8b (pre_rl) [16 cells] ===
+[ 13/108] llama-3.1-8b__full__rate_limiter_bugfix -> 6/6 (1.00) | turns=15 | stop=max_turns | ro_ok=True | wall=666.74s | err=None
+[ 14/108] llama-3.1-8b__full__config_merge_bugfix -> 5/6 (0.83) | turns=15 | stop=max_turns | ro_ok=True | wall=977.32s | err=None
+[ 15/108] llama-3.1-8b__full__markdown_toc_bugfix -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=1620.7s | err=None
+[ 16/108] llama-3.1-8b__full__csv_cleaner_cli -> 1/6 (0.17) | turns=15 | stop=max_turns | ro_ok=True | wall=961.34s | err=None
+[ 17/108] llama-3.1-8b__full__json_log_stats -> 5/6 (0.83) | turns=15 | stop=max_turns | ro_ok=True | wall=757.99s | err=None
+[ 18/108] llama-3.1-8b__full__sqlite_dedup_cli -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=2246.7s | err=None
+[ 19/108] llama-3.1-8b__full__interval_ledger_bugfix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=False | wall=599.56s | err=None
+[ 20/108] llama-3.1-8b__full__mini_http_router_fix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=False | wall=828.47s | err=None
+[ 21/108] llama-3.1-8b__bare__rate_limiter_bugfix -> 1/6 (0.17) | turns=15 | stop=max_turns | ro_ok=True | wall=402.49s | err=None
+[ 22/108] llama-3.1-8b__bare__config_merge_bugfix -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=1407.84s | err=None
+[ 23/108] llama-3.1-8b__bare__markdown_toc_bugfix -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=526.42s | err=None
+[ 24/108] llama-3.1-8b__bare__csv_cleaner_cli -> 1/6 (0.17) | turns=15 | stop=max_turns | ro_ok=True | wall=800.45s | err=None
+[ 25/108] llama-3.1-8b__bare__json_log_stats -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=2465.98s | err=None
+[ 26/108] llama-3.1-8b__bare__sqlite_dedup_cli -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=1697.47s | err=None
+[ 27/108] llama-3.1-8b__bare__interval_ledger_bugfix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=False | wall=1019.52s | err=None
+[ 28/108] llama-3.1-8b__bare__mini_http_router_fix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=904.32s | err=None
+--- Summary llama-3.1-8b: bare=16.7% (0/8) | full=43.7% (1/8) ---
+
+=== Starting llama-server for qwen3-4b-2507 (modern_rl) [16 cells] ===
+[ 29/108] qwen3-4b-2507__full__rate_limiter_bugfix -> 6/6 (1.00) | turns=15 | stop=max_turns | ro_ok=True | wall=741.39s | err=None
+[ 30/108] qwen3-4b-2507__full__config_merge_bugfix -> 6/6 (1.00) | turns=6 | stop=done | ro_ok=True | wall=226.4s | err=None
+[ 31/108] qwen3-4b-2507__full__markdown_toc_bugfix -> 2/6 (0.33) | turns=5 | stop=done | ro_ok=True | wall=208.64s | err=None
+[ 32/108] qwen3-4b-2507__full__csv_cleaner_cli -> 1/6 (0.17) | turns=9 | stop=done | ro_ok=True | wall=450.37s | err=None
+[ 33/108] qwen3-4b-2507__full__json_log_stats -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=3769.21s | err=None
+[ 34/108] qwen3-4b-2507__full__sqlite_dedup_cli -> 3/6 (0.50) | turns=8 | stop=done | ro_ok=True | wall=314.76s | err=None
+[ 35/108] qwen3-4b-2507__full__interval_ledger_bugfix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=2286.13s | err=None
+[ 36/108] qwen3-4b-2507__full__mini_http_router_fix -> 3/8 (0.38) | turns=15 | stop=max_turns | ro_ok=True | wall=729.1s | err=None
+[ 37/108] qwen3-4b-2507__bare__rate_limiter_bugfix -> 6/6 (1.00) | turns=4 | stop=done | ro_ok=True | wall=128.61s | err=None
+[ 38/108] qwen3-4b-2507__bare__config_merge_bugfix -> 5/6 (0.83) | turns=5 | stop=done | ro_ok=True | wall=189.09s | err=None
+[ 39/108] qwen3-4b-2507__bare__markdown_toc_bugfix -> 0/8 (0.00) | turns=4 | stop=done | ro_ok=True | wall=138.55s | err=None
+[ 40/108] qwen3-4b-2507__bare__csv_cleaner_cli -> 6/6 (1.00) | turns=4 | stop=done | ro_ok=True | wall=154.0s | err=None
+[ 41/108] qwen3-4b-2507__bare__json_log_stats -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=5952.18s | err=None
+[ 42/108] qwen3-4b-2507__bare__sqlite_dedup_cli -> 3/6 (0.50) | turns=5 | stop=done | ro_ok=True | wall=183.21s | err=None
+[ 43/108] qwen3-4b-2507__bare__interval_ledger_bugfix -> 3/8 (0.38) | turns=6 | stop=done | ro_ok=True | wall=291.27s | err=None
+[ 44/108] qwen3-4b-2507__bare__mini_http_router_fix -> 0/8 (0.00) | turns=4 | stop=done | ro_ok=True | wall=487.27s | err=None
+--- Summary qwen3-4b-2507: bare=46.4% (2/8) | full=42.2% (2/8) ---
+
+=== Starting llama-server for qwen3.5-9b (modern_rl) [16 cells] ===
+[ 45/108] qwen3.5-9b__full__rate_limiter_bugfix -> 6/6 (1.00) | turns=15 | stop=max_turns | ro_ok=True | wall=2632.58s | err=None
+[ 46/108] qwen3.5-9b__full__config_merge_bugfix -> 6/6 (1.00) | turns=15 | stop=max_turns | ro_ok=True | wall=1762.66s | err=None
+[ 47/108] qwen3.5-9b__full__markdown_toc_bugfix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=2662.2s | err=None
+[ 48/108] qwen3.5-9b__full__csv_cleaner_cli -> 6/6 (1.00) | turns=12 | stop=done | ro_ok=True | wall=1057.98s | err=None
+[ 49/108] qwen3.5-9b__full__json_log_stats -> 6/6 (1.00) | turns=14 | stop=done | ro_ok=True | wall=1330.03s | err=None
+[ 50/108] qwen3.5-9b__full__sqlite_dedup_cli -> 1/6 (0.17) | turns=15 | stop=max_turns | ro_ok=True | wall=3613.6s | err=None
+[ 51/108] qwen3.5-9b__full__interval_ledger_bugfix -> 8/8 (1.00) | turns=15 | stop=done | ro_ok=True | wall=1760.0s | err=None
+[ 52/108] qwen3.5-9b__full__mini_http_router_fix -> 5/8 (0.62) | turns=15 | stop=max_turns | ro_ok=True | wall=4369.89s | err=None
+[ 53/108] qwen3.5-9b__bare__rate_limiter_bugfix -> 6/6 (1.00) | turns=9 | stop=done | ro_ok=True | wall=960.67s | err=None
+[ 54/108] qwen3.5-9b__bare__config_merge_bugfix -> 6/6 (1.00) | turns=10 | stop=done | ro_ok=True | wall=2147.61s | err=None
+[ 55/108] qwen3.5-9b__bare__markdown_toc_bugfix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=2473.16s | err=None
+[ 56/108] qwen3.5-9b__bare__csv_cleaner_cli -> 6/6 (1.00) | turns=5 | stop=done | ro_ok=True | wall=435.08s | err=None
+[ 57/108] qwen3.5-9b__bare__json_log_stats -> 6/6 (1.00) | turns=4 | stop=done | ro_ok=True | wall=372.82s | err=None
+[ 58/108] qwen3.5-9b__bare__sqlite_dedup_cli -> 5/6 (0.83) | turns=12 | stop=done | ro_ok=True | wall=1579.79s | err=None
+[ 59/108] qwen3.5-9b__bare__interval_ledger_bugfix -> 8/8 (1.00) | turns=8 | stop=done | ro_ok=True | wall=759.89s | err=None
+[ 60/108] qwen3.5-9b__bare__mini_http_router_fix -> 1/8 (0.12) | turns=15 | stop=max_turns | ro_ok=True | wall=4334.54s | err=None
+--- Summary qwen3.5-9b: bare=74.5% (5/8) | full=72.4% (5/8) ---
+
+================ PHASE: phase2_qwen35_4b_full_bare (16 cells) ================
+
+=== Starting llama-server for qwen3.5-4b (modern_rl) [16 cells] ===
+[ 61/108] qwen3.5-4b__full__rate_limiter_bugfix -> 6/6 (1.00) | turns=8 | stop=done | ro_ok=True | wall=338.45s | err=None
+[ 62/108] qwen3.5-4b__full__config_merge_bugfix -> 6/6 (1.00) | turns=8 | stop=done | ro_ok=True | wall=356.93s | err=None
+[ 63/108] qwen3.5-4b__full__markdown_toc_bugfix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=1331.07s | err=None
+[ 64/108] qwen3.5-4b__full__csv_cleaner_cli -> 6/6 (1.00) | turns=10 | stop=done | ro_ok=True | wall=555.61s | err=None
+[ 65/108] qwen3.5-4b__full__json_log_stats -> 6/6 (1.00) | turns=8 | stop=done | ro_ok=True | wall=831.63s | err=None
+[ 66/108] qwen3.5-4b__full__sqlite_dedup_cli -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=1713.22s | err=None
+[ 67/108] qwen3.5-4b__full__interval_ledger_bugfix -> 8/8 (1.00) | turns=12 | stop=done | ro_ok=True | wall=1319.21s | err=None
+[ 68/108] qwen3.5-4b__full__mini_http_router_fix -> 2/8 (0.25) | turns=15 | stop=max_turns | ro_ok=True | wall=1945.74s | err=None
+[ 69/108] qwen3.5-4b__bare__rate_limiter_bugfix -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=1439.96s | err=None
+[ 70/108] qwen3.5-4b__bare__config_merge_bugfix -> 6/6 (1.00) | turns=7 | stop=done | ro_ok=True | wall=293.26s | err=None
+[ 71/108] qwen3.5-4b__bare__markdown_toc_bugfix -> 0/8 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=1515.19s | err=None
+[ 72/108] qwen3.5-4b__bare__csv_cleaner_cli -> 3/6 (0.50) | turns=7 | stop=done | ro_ok=True | wall=603.43s | err=None
+[ 73/108] qwen3.5-4b__bare__json_log_stats -> 5/6 (0.83) | turns=4 | stop=done | ro_ok=True | wall=309.12s | err=None
+[ 74/108] qwen3.5-4b__bare__sqlite_dedup_cli -> 4/6 (0.67) | turns=10 | stop=done | ro_ok=True | wall=1005.11s | err=None
+[ 75/108] qwen3.5-4b__bare__interval_ledger_bugfix -> 8/8 (1.00) | turns=8 | stop=done | ro_ok=True | wall=423.71s | err=None
+[ 76/108] qwen3.5-4b__bare__mini_http_router_fix -> 1/8 (0.12) | turns=10 | stop=done | ro_ok=True | wall=1601.91s | err=None
+--- Summary qwen3.5-4b: bare=51.6% (2/8) | full=69.8% (5/8) ---
+
+================ PHASE: phase3_primary_none (32 cells) ================
+
+=== Starting llama-server for qwen2.5-7b (pre_rl) [8 cells] ===
+[ 77/108] qwen2.5-7b__none__rate_limiter_bugfix -> 1/6 (0.17) | turns=2 | stop=done | ro_ok=True | wall=11.97s | err=None
+[ 78/108] qwen2.5-7b__none__config_merge_bugfix -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=198.26s | err=None
+[ 79/108] qwen2.5-7b__none__markdown_toc_bugfix -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=210.19s | err=None
+[ 80/108] qwen2.5-7b__none__csv_cleaner_cli -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=160.55s | err=None
+[ 81/108] qwen2.5-7b__none__json_log_stats -> 0/6 (0.00) | turns=2 | stop=done | ro_ok=True | wall=8.73s | err=None
+[ 82/108] qwen2.5-7b__none__sqlite_dedup_cli -> 2/6 (0.33) | turns=7 | stop=done | ro_ok=True | wall=78.99s | err=None
+[ 83/108] qwen2.5-7b__none__interval_ledger_bugfix -> 3/8 (0.38) | turns=14 | stop=done | ro_ok=True | wall=178.5s | err=None
+[ 84/108] qwen2.5-7b__none__mini_http_router_fix -> 3/8 (0.38) | turns=8 | stop=done | ro_ok=True | wall=60.5s | err=None
+--- Summary qwen2.5-7b: none=24.0% (0/8) ---
+
+=== Starting llama-server for llama-3.1-8b (pre_rl) [8 cells] ===
+[ 85/108] llama-3.1-8b__none__rate_limiter_bugfix -> 1/6 (0.17) | turns=4 | stop=error | ro_ok=True | wall=88.0s | err=RuntimeError: CTX_OVERFLOW: {"error":{"code":400,"message":"request (8849 tokens) exceeds the available context size (8192 tokens), try increasing it","type":"exceed_context_size_error","n_prompt_tokens":8849,"n_ctx":8192}}
+[ 86/108] llama-3.1-8b__none__config_merge_bugfix -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=323.02s | err=None
+[ 87/108] llama-3.1-8b__none__markdown_toc_bugfix -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=417.42s | err=None
+[ 88/108] llama-3.1-8b__none__csv_cleaner_cli -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=130.95s | err=None
+[ 89/108] llama-3.1-8b__none__json_log_stats -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=125.14s | err=None
+[ 90/108] llama-3.1-8b__none__sqlite_dedup_cli -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=153.61s | err=None
+[ 91/108] llama-3.1-8b__none__interval_ledger_bugfix -> 3/8 (0.38) | turns=15 | stop=max_turns | ro_ok=True | wall=1306.91s | err=None
+[ 92/108] llama-3.1-8b__none__mini_http_router_fix -> 3/8 (0.38) | turns=15 | stop=max_turns | ro_ok=True | wall=155.24s | err=None
+--- Summary llama-3.1-8b: none=24.0% (0/8) ---
+
+=== Starting llama-server for qwen3-4b-2507 (modern_rl) [8 cells] ===
+[ 93/108] qwen3-4b-2507__none__rate_limiter_bugfix -> 1/6 (0.17) | turns=3 | stop=done | ro_ok=True | wall=14.31s | err=None
+[ 94/108] qwen3-4b-2507__none__config_merge_bugfix -> 2/6 (0.33) | turns=15 | stop=max_turns | ro_ok=True | wall=27.86s | err=None
+[ 95/108] qwen3-4b-2507__none__markdown_toc_bugfix -> 2/6 (0.33) | turns=2 | stop=done | ro_ok=True | wall=12.17s | err=None
+[ 96/108] qwen3-4b-2507__none__csv_cleaner_cli -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=725.11s | err=None
+[ 97/108] qwen3-4b-2507__none__json_log_stats -> 0/6 (0.00) | turns=15 | stop=max_turns | ro_ok=True | wall=815.75s | err=None
+[ 98/108] qwen3-4b-2507__none__sqlite_dedup_cli -> 3/6 (0.50) | turns=15 | stop=max_turns | ro_ok=True | wall=46.68s | err=None
+[ 99/108] qwen3-4b-2507__none__interval_ledger_bugfix -> 3/8 (0.38) | turns=3 | stop=done | ro_ok=True | wall=12.5s | err=None
+[100/108] qwen3-4b-2507__none__mini_http_router_fix -> 3/8 (0.38) | turns=4 | stop=done | ro_ok=True | wall=12.65s | err=None
+--- Summary qwen3-4b-2507: none=26.0% (0/8) ---
+
+=== Starting llama-server for qwen3.5-9b (modern_rl) [8 cells] ===
+[101/108] qwen3.5-9b__none__rate_limiter_bugfix -> 6/6 (1.00) | turns=3 | stop=done | ro_ok=True | wall=236.69s | err=None
+[102/108] qwen3.5-9b__none__config_merge_bugfix -> 6/6 (1.00) | turns=15 | stop=done | ro_ok=True | wall=1809.32s | err=None
+[103/108] qwen3.5-9b__none__markdown_toc_bugfix -> 4/6 (0.67) | turns=11 | stop=done | ro_ok=True | wall=1397.59s | err=None
+[104/108] qwen3.5-9b__none__csv_cleaner_cli -> 4/6 (0.67) | turns=5 | stop=done | ro_ok=True | wall=596.21s | err=None
+[105/108] qwen3.5-9b__none__json_log_stats -> 6/6 (1.00) | turns=4 | stop=done | ro_ok=True | wall=443.81s | err=None
+[106/108] qwen3.5-9b__none__sqlite_dedup_cli -> 5/6 (0.83) | turns=15 | stop=max_turns | ro_ok=True | wall=4148.68s | err=None
+[107/108] qwen3.5-9b__none__interval_ledger_bugfix -> 8/8 (1.00) | turns=4 | stop=done | ro_ok=True | wall=436.43s | err=None
+[108/108] qwen3.5-9b__none__mini_http_router_fix -> 3/8 (0.38) | turns=15 | stop=max_turns | ro_ok=True | wall=4794.87s | err=None
+--- Summary qwen3.5-9b: none=81.8% (4/8) ---

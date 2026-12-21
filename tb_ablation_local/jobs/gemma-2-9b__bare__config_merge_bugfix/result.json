@@ -1,0 +1,31 @@
+{
+  "model": "gemma-2-9b",
+  "era": "pre_rl",
+  "config": "bare",
+  "task": "config_merge_bugfix",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 896.62,
+  "usage": {
+    "prompt_tokens": 39315,
+    "completion_tokens": 1297,
+    "reasoning_chars": 0,
+    "cache_n_total": 28655,
+    "calls": 15,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 8,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [],
+  "failed_tests": [],
+  "pytest_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tests\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n_______________________ ERROR collecting test_outputs.py _______________________\n/usr/local/lib/python3.12/site-packages/_pytest/python.py:493: in importtestmodule\n    mod = import_path(\n/usr/local/lib/python3.12/site-packages/_pytest/pathlib.py:587: in import_path\n    importlib.import_module(module_name)\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:185: in exec_module\n    exec(co, module.__dict__)\n/tests/test_outputs.py:4: in <module>\n    from config_loader import load_config\nE     File \"/app/config_loader.py\", line 1\nE       import os<br<br<br>>>\nE                ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ============================\nERROR ../tests/test_outputs.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.14s ===============================\n\n"
+}

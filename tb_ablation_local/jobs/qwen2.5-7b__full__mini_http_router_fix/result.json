@@ -1,0 +1,41 @@
+{
+  "model": "qwen2.5-7b",
+  "era": "pre_rl",
+  "config": "full",
+  "task": "mini_http_router_fix",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 1067.11,
+  "usage": {
+    "prompt_tokens": 55927,
+    "completion_tokens": 3941,
+    "reasoning_chars": 0,
+    "cache_n_total": 50373,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 13,
+    "ctx_trimmed_turns": 7,
+    "ctx_overflow_events": 0
+  },
+  "passed": 3,
+  "total": 8,
+  "frac": 0.375,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_smoke_passes",
+    "test_not_found_404",
+    "test_trailing_slash_normalization"
+  ],
+  "failed_tests": [
+    "test_static_precedence_over_param",
+    "test_wildcard_and_url_decoding",
+    "test_method_not_allowed_405",
+    "test_query_string_stripping_and_parsing",
+    "test_combined_precedence_and_query"
+  ],
+  "pytest_output": "[ 75%]\n../tests/test_outputs.py::test_trailing_slash_normalization PASSED       [ 87%]\n../tests/test_outputs.py::test_combined_precedence_and_query FAILED      [100%]\n\n=================================== FAILURES ===================================\n______________________ test_static_precedence_over_param _______________________\n/tests/test_outputs.py:17: in test_static_precedence_over_param\n    assert r.resolve(\"GET\", \"/users/me\") == (200, {}, \"user_me\", {}, {})\nE   AssertionError: assert (200, {}, 'us...d': 'me'}, {}) == (200, {}, 'user_me', {}, {})\nE     \nE     At index 2 diff: 'user_by_id' != 'user_me'\nE     \nE     Full diff:\nE       (\nE           200,\nE           {},...\nE     \nE     ...Full output truncated (11 lines hidden), use '-vv' to show\n________________________ test_wildcard_and_url_decoding ________________________\n/tests/test_outputs.py:24: in test_wildcard_and_url_decoding\n    assert r.resolve(\"GET\", \"/files/docs/my%20report.pdf\") == (\nE   AssertionError: assert (404, {}, None, {}, {}) == (200, {}, 'se...ort.pdf'}, {})\nE     \nE     At index 0 diff: 404 != 200\nE     \nE     Full diff:\nE       (\nE     -     200,\nE     ?     ^ ^...\nE     \nE     ...Full output truncated (12 lines hidden), use '-vv' to show\n_________________________ test_method_not_allowed_405 __________________________\n/tests/test_outputs.py:34: in test_method_not_allowed_405\n    assert status == 405\nE   assert 404 == 405\n___________________ test_query_string_stripping_and_parsing ____________________\n/tests/test_outputs.py:48: in test_query_string_stripping_and_parsing\n    assert r.resolve(\"GET\", \"/search?q=hello%20world&page=2\") == (\nE   AssertionError: assert (404, {}, None, {}, {}) == (200, {}, 'se...hello world'})\nE     \nE     At index 0 diff: 404 != 200\nE     \nE     Full diff:\nE       (\nE     -     200,\nE     ?     ^ ^...\nE     \nE     ...Full output truncated (13 lines hidden), use '-vv' to show\n______________________ test_combined_precedence_and_query ______________________\n/tests/test_outputs.py:66: in test_combined_precedence_and_query\n    assert r.resolve(\"GET\", \"/api/v1/status/?verbose=1\") == (200, {}, \"v1_status\", {}, {\"verbose\": \"1\"})\nE   AssertionError: assert (404, {}, None, {}, {}) == (200, {}, 'v1...erbose': '1'})\nE     \nE     At index 0 diff: 404 != 200\nE     \nE     Full diff:\nE       (\nE     -     200,\nE     ?     ^ ^...\nE     \nE     ...Full output truncated (12 lines hidden), use '-vv' to show\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_static_precedence_over_param - Assertio...\nFAILED ../tests/test_outputs.py::test_wildcard_and_url_decoding - AssertionEr...\nFAILED ../tests/test_outputs.py::test_method_not_allowed_405 - assert 404 == 405\nFAILED ../tests/test_outputs.py::test_query_string_stripping_and_parsing - As...\nFAILED ../tests/test_outputs.py::test_combined_precedence_and_query - Asserti...\n========================= 5 failed, 3 passed in 0.23s ==========================\n\n"
+}

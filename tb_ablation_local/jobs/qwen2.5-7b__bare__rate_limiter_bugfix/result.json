@@ -1,0 +1,39 @@
+{
+  "model": "qwen2.5-7b",
+  "era": "pre_rl",
+  "config": "bare",
+  "task": "rate_limiter_bugfix",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 423.48,
+  "usage": {
+    "prompt_tokens": 26315,
+    "completion_tokens": 1601,
+    "reasoning_chars": 0,
+    "cache_n_total": 23601,
+    "calls": 15,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 1,
+  "total": 6,
+  "frac": 0.1667,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_basic_passes"
+  ],
+  "failed_tests": [
+    "test_per_client_isolation",
+    "test_exact_boundary_expiration",
+    "test_rejected_requests_not_recorded",
+    "test_remaining_evicts_expired",
+    "test_multi_client_sequence"
+  ],
+  "pytest_output": "ytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tests\ncollecting ... collected 6 items\n\n../tests/test_outputs.py::test_basic_passes PASSED                       [ 16%]\n../tests/test_outputs.py::test_per_client_isolation FAILED               [ 33%]\n../tests/test_outputs.py::test_exact_boundary_expiration FAILED          [ 50%]\n../tests/test_outputs.py::test_rejected_requests_not_recorded FAILED     [ 66%]\n../tests/test_outputs.py::test_remaining_evicts_expired FAILED           [ 83%]\n../tests/test_outputs.py::test_multi_client_sequence FAILED              [100%]\n\n=================================== FAILURES ===================================\n__________________________ test_per_client_isolation ___________________________\n/tests/test_outputs.py:17: in test_per_client_isolation\n    assert lim.allow(\"bob\", 3.0) is True\nE   AssertionError: assert False is True\nE    +  where False = allow('bob', 3.0)\nE    +    where allow = <limiter.SlidingWindowLimiter object at 0x7cbcff52e780>.allow\n________________________ test_exact_boundary_expiration ________________________\n/tests/test_outputs.py:25: in test_exact_boundary_expiration\n    assert lim.allow(\"c1\", 15.0) is True\nE   AssertionError: assert False is True\nE    +  where False = allow('c1', 15.0)\nE    +    where allow = <limiter.SlidingWindowLimiter object at 0x7cbcff52cf80>.allow\n_____________________ test_rejected_requests_not_recorded ______________________\n/tests/test_outputs.py:34: in test_rejected_requests_not_recorded\n    assert lim.allow(\"c1\", 10.5) is True\nE   AssertionError: assert False is True\nE    +  where False = allow('c1', 10.5)\nE    +    where allow = <limiter.SlidingWindowLimiter object at 0x7cbcff543d40>.allow\n________________________ test_remaining_evicts_expired _________________________\n/tests/test_outputs.py:43: in test_remaining_evicts_expired\n    assert lim.remaining(\"c1\", 6.0) == 2\nE   AssertionError: assert 1 == 2\nE    +  where 1 = remaining('c1', 6.0)\nE    +    where remaining = <limiter.SlidingWindowLimiter object at 0x7cbcff5687d0>.remaining\n__________________________ test_multi_client_sequence __________________________\n/tests/test_outputs.py:51: in test_multi_client_sequence\n    assert lim.allow(\"a\", 1.0) is True\nE   AssertionError: assert False is True\nE    +  where False = allow('a', 1.0)\nE    +    where allow = <limiter.SlidingWindowLimiter object at 0x7cbcff56b3e0>.allow\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_per_client_isolation - AssertionError: ...\nFAILED ../tests/test_outputs.py::test_exact_boundary_expiration - AssertionEr...\nFAILED ../tests/test_outputs.py::test_rejected_requests_not_recorded - Assert...\nFAILED ../tests/test_outputs.py::test_remaining_evicts_expired - AssertionErr...\nFAILED ../tests/test_outputs.py::test_multi_client_sequence - AssertionError:...\n========================= 5 failed, 1 passed in 0.27s ==========================\n\n"
+}

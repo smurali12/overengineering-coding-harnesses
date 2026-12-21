@@ -1,0 +1,33 @@
+{
+  "model": "llama-3.1-8b",
+  "era": "pre_rl",
+  "config": "bare",
+  "task": "interval_ledger_bugfix",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 1019.52,
+  "usage": {
+    "prompt_tokens": 50308,
+    "completion_tokens": 2276,
+    "reasoning_chars": 0,
+    "cache_n_total": 40691,
+    "calls": 15,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 40,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 8,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": false,
+  "readonly_violations": [
+    "ledger/types.py: modified"
+  ],
+  "passed_tests": [],
+  "failed_tests": [],
+  "pytest_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tests\nplugins: platformdirs-4.15.1\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n_______________________ ERROR collecting test_outputs.py _______________________\n/tests/test_outputs.py:5: in <module>\n    from ledger.types import Interval, Refund, UsageEvent\nledger/types.py:4: in <module>\n    @dataclass(frozen=True)\nE   NameError: name 'dataclass' is not defined\n=========================== short test summary info ============================\nERROR ../tests/test_outputs.py - NameError: name 'dataclass' is not defined\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.10s ===============================\n\n"
+}

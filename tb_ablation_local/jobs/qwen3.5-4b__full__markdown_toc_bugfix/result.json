@@ -1,0 +1,31 @@
+{
+  "model": "qwen3.5-4b",
+  "era": "modern_rl",
+  "config": "full",
+  "task": "markdown_toc_bugfix",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 1331.07,
+  "usage": {
+    "prompt_tokens": 43459,
+    "completion_tokens": 6680,
+    "reasoning_chars": 9988,
+    "cache_n_total": 16449,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 20,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 8,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [],
+  "failed_tests": [],
+  "pytest_output": "lib.py:587: in import_path\n    importlib.import_module(module_name)\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:185: in exec_module\n    exec(co, module.__dict__)\n/tests/test_outputs.py:4: in <module>\n    from toc import generate_toc\nE     File \"/app/toc.py\", line 1\nE       aW1wb3J0IHJlCgpkZWYgbHNndWlmeSh0ZXh0OiBzdHIpIC0+IHN0cjoKICAgIHRleHQgPSB0ZXh0Lmxvd2VyKCkKICAgIHRleHQgPSB0ZXh0LnJlcGxhY2UoJyAnLCctKV0KICAgIHJlc3VsdCA9IFtdCiAgICBmb3IgY2hhciBpbiB0ZXh0OgogICAgICAgaWYgY2hhciBpbiAnYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXotJzoKICAgICAgICAgIHJlc3VsdC5hcHBlbmQoY2hhcikKICAgIHRleHQgPSAnJy5qb2luKHJlc3VsdCkKICAgIHdoaWxlICcnLScnIGluIHRleHQ6CiAgICAgICAgdGV4dCA9IHRleHQucmVwbGFjZSgnLSctLCctKV0KICAgIHJldHVybiB0ZXh0LnN0aXAtJycKCgpkZWYgZ2VuZXJhdGVfdG9jKG1hcmRpdG5f dGV4dDogc3RyKSAtPiBzdHIpOgogICAgbGluZXMgPSBbXQogICAgaW5fY29kZV9ibG9jayA9IEZhbHNlCiAgICAKICAgIGZvciBsaW5lIGluIG1hcmRpdG5fdGV4dC5zcGxpdGxpbmVzKCk6CiAgICAgICAgaWYgcmUubWF0Y2godn8nXGdnfHwncycsJywgbGluZSk6CiAgICAgICAgICAgIGluX2NvZGVfYmxvY2sgPSBub3QgaW5fY29kZV9ibG9jayogCiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgCiAgICAgICAgaWYgaW5fY29kZV9ibG9jazoKICAgICAgICAgICAgY29udGludWUKICAgICAgICAKICAgICAgICBtID0gcmUubWF0Y2godn8oIyshLTYpKVxzKy4rKSQnLCBsaW5lKQogICAgICAgaWYgbToKICAgICAgICAgICAgbGV2ZWwgPSBsZW4obS5ncm91cCgxKSkKICAgICAgICAgIC\nE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ============================\nERROR ../tests/test_outputs.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.13s ===============================\n\n"
+}

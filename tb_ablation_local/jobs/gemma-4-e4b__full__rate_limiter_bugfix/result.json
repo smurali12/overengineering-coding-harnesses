@@ -1,0 +1,38 @@
+{
+  "model": "gemma-4-e4b",
+  "era": "modern_rl",
+  "config": "full",
+  "task": "rate_limiter_bugfix",
+  "stop_reason": "done",
+  "error": null,
+  "turns": 8,
+  "wall_sec": 430.56,
+  "usage": {
+    "prompt_tokens": 12604,
+    "completion_tokens": 3209,
+    "reasoning_chars": 7414,
+    "cache_n_total": 9010,
+    "calls": 9,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 6,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [],
+  "failed_tests": [
+    "test_basic_passes",
+    "test_per_client_isolation",
+    "test_exact_boundary_expiration",
+    "test_rejected_requests_not_recorded",
+    "test_remaining_evicts_expired",
+    "test_multi_client_sequence"
+  ],
+  "pytest_output": "imiter(2, 10.0)\\n>       assert lim.allow('c1', 1.0) is True\\n\\ntest_basic.py:8: \\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\n\\nself = <limiter.SlidingWindowLimiter object at 0x76475b30cdd0>, client_id = 'c1'\\nnow = 1.0\\n\\n    def allow(self, client_id: str, now: float) -> bool:\\n        # 1. Clean up expired requests first\\n        active_timestamps = self._cleanup(client_id, now)\\n    \\n        # 2. Check quota\\n        allowed = len(active_timestamps) < self.max_requests\\n    \\n        # 3. Record timestamp ONLY if allowed (No rejection penalty)\\n        if allowed:\\n>           self.client_timestamps[client_id].append(now)\\nE           KeyError: 'c1'\\n\\nlimiter.py:28: KeyError\\n=========================== short test summary info ============================\\nFAILED test_basic.py::test_basic_allow_and_deny - KeyError: 'c1'\\n============================== 1 failed in 0.02s ===============================\\n\", stderr='').returncode\n__________________________ test_per_client_isolation ___________________________\n/tests/test_outputs.py:14: in test_per_client_isolation\n    assert lim.allow(\"alice\", 1.0) is True\nlimiter.py:28: in allow\n    self.client_timestamps[client_id].append(now)\nE   KeyError: 'alice'\n________________________ test_exact_boundary_expiration ________________________\n/tests/test_outputs.py:23: in test_exact_boundary_expiration\n    assert lim.allow(\"c1\", 5.0) is True\nlimiter.py:28: in allow\n    self.client_timestamps[client_id].append(now)\nE   KeyError: 'c1'\n_____________________ test_rejected_requests_not_recorded ______________________\n/tests/test_outputs.py:30: in test_rejected_requests_not_recorded\n    assert lim.allow(\"c1\", 0.0) is True\nlimiter.py:28: in allow\n    self.client_timestamps[client_id].append(now)\nE   KeyError: 'c1'\n________________________ test_remaining_evicts_expired _________________________\n/tests/test_outputs.py:40: in test_remaining_evicts_expired\n    assert lim.allow(\"c1\", 1.0) is True\nlimiter.py:28: in allow\n    self.client_timestamps[client_id].append(now)\nE   KeyError: 'c1'\n__________________________ test_multi_client_sequence __________________________\n/tests/test_outputs.py:49: in test_multi_client_sequence\n    assert lim.allow(\"a\", 0.0) is True\nlimiter.py:28: in allow\n    self.client_timestamps[client_id].append(now)\nE   KeyError: 'a'\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_basic_passes - AssertionError: ========...\nFAILED ../tests/test_outputs.py::test_per_client_isolation - KeyError: 'alice'\nFAILED ../tests/test_outputs.py::test_exact_boundary_expiration - KeyError: 'c1'\nFAILED ../tests/test_outputs.py::test_rejected_requests_not_recorded - KeyErr...\nFAILED ../tests/test_outputs.py::test_remaining_evicts_expired - KeyError: 'c1'\nFAILED ../tests/test_outputs.py::test_multi_client_sequence - KeyError: 'a'\n============================== 6 failed in 0.23s ===============================\n\n"
+}

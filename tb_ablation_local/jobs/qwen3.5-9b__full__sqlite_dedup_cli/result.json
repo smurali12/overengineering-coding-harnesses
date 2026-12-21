@@ -1,0 +1,39 @@
+{
+  "model": "qwen3.5-9b",
+  "era": "modern_rl",
+  "config": "full",
+  "task": "sqlite_dedup_cli",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 3613.6,
+  "usage": {
+    "prompt_tokens": 51053,
+    "completion_tokens": 12163,
+    "reasoning_chars": 10570,
+    "cache_n_total": 19538,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 38,
+    "ctx_overflow_events": 0
+  },
+  "passed": 1,
+  "total": 6,
+  "frac": 0.1667,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_amount_conservation"
+  ],
+  "failed_tests": [
+    "test_users_deduped_and_normalized",
+    "test_orders_reassigned",
+    "test_dates_iso",
+    "test_no_orphan_orders",
+    "test_idempotent"
+  ],
+  "pytest_output": ".com\"), (6, \"carol@corp.io\")]\nE   AssertionError: assert [(1, 'Alice@E...rol@corp.io')] == [(1, 'alice@e...rol@corp.io')]\nE     \nE     At index 0 diff: (1, 'Alice@Example.com') != (1, 'alice@example.com')\nE     \nE     Full diff:\nE       [\nE           (\nE               1,...\nE     \nE     ...Full output truncated (14 lines hidden), use '-vv' to show\n____________________________ test_orders_reassigned ____________________________\n/tests/test_outputs.py:21: in test_orders_reassigned\n    assert by_id == {10: 1, 11: 1, 12: 1, 13: 2, 14: 2, 15: 6}\nE   AssertionError: assert {10: 1, 11: 3...4, 13: 2, ...} == {10: 1, 11: 1...1, 13: 2, ...}\nE     \nE     Omitting 3 identical items, use -vv to show\nE     Differing items:\nE     {11: 3} != {11: 1}\nE     {12: 4} != {12: 1}\nE     {14: 5} != {14: 2}\nE     ...\nE     \nE     ...Full output truncated (18 lines hidden), use '-vv' to show\n________________________________ test_dates_iso ________________________________\n/tests/test_outputs.py:26: in test_dates_iso\n    assert dates == {\nE   AssertionError: assert {10: '2025-01...5-02-14', ...} == {10: '2025-01...5-02-14', ...}\nE     \nE     Omitting 4 identical items, use -vv to show\nE     Differing items:\nE     {12: '0007-2025-01'} != {12: '2025-01-07'}\nE     {15: '0009-2025-03'} != {15: '2025-03-09'}\nE     \nE     Full diff:...\nE     \nE     ...Full output truncated (14 lines hidden), use '-vv' to show\n____________________________ test_no_orphan_orders _____________________________\n/tests/test_outputs.py:38: in test_no_orphan_orders\n    assert rem == []\nE   AssertionError: assert [(11,), (12,), (14,)] == []\nE     \nE     Left contains 3 more items, first extra item: (11,)\nE     \nE     Full diff:\nE     - []\nE     + [\nE     +     (...\nE     \nE     ...Full output truncated (9 lines hidden), use '-vv' to show\n_______________________________ test_idempotent ________________________________\n/tests/test_outputs.py:52: in test_idempotent\n    assert _q(str(tmp_db), \"SELECT * FROM users ORDER BY id\") == _q(\"/app/users.db\", \"SELECT * FROM users ORDER BY id\")\nE   AssertionError: assert [(1, 'Alice@E...rol@corp.io')] == [(1, 'Alice@E...rol@corp.io')]\nE     \nE     At index 2 diff: (3, ' alice@example.com ') != (6, 'carol@corp.io')\nE     Left contains 3 more items, first extra item: (4, 'ALICE@EXAMPLE.COM')\nE     \nE     Full diff:\nE       [\nE           (...\nE     \nE     ...Full output truncated (24 lines hidden), use '-vv' to show\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_users_deduped_and_normalized - Assertio...\nFAILED ../tests/test_outputs.py::test_orders_reassigned - AssertionError: ass...\nFAILED ../tests/test_outputs.py::test_dates_iso - AssertionError: assert {10:...\nFAILED ../tests/test_outputs.py::test_no_orphan_orders - AssertionError: asse...\nFAILED ../tests/test_outputs.py::test_idempotent - AssertionError: assert [(1...\n========================= 5 failed, 1 passed in 0.08s ==========================\n\n"
+}

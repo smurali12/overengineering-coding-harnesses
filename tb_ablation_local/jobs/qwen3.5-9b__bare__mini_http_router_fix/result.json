@@ -1,0 +1,41 @@
+{
+  "model": "qwen3.5-9b",
+  "era": "modern_rl",
+  "config": "bare",
+  "task": "mini_http_router_fix",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 4334.54,
+  "usage": {
+    "prompt_tokens": 46343,
+    "completion_tokens": 14834,
+    "reasoning_chars": 18051,
+    "cache_n_total": 5954,
+    "calls": 15,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 63,
+    "ctx_overflow_events": 0
+  },
+  "passed": 1,
+  "total": 8,
+  "frac": 0.125,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_not_found_404"
+  ],
+  "failed_tests": [
+    "test_smoke_passes",
+    "test_static_precedence_over_param",
+    "test_wildcard_and_url_decoding",
+    "test_method_not_allowed_405",
+    "test_query_string_stripping_and_parsing",
+    "test_trailing_slash_normalization",
+    "test_combined_precedence_and_query"
+  ],
+  "pytest_output": "E     ?     ^ ^...\nE     \nE     ...Full output truncated (8 lines hidden), use '-vv' to show\n________________________ test_wildcard_and_url_decoding ________________________\n/tests/test_outputs.py:24: in test_wildcard_and_url_decoding\n    assert r.resolve(\"GET\", \"/files/docs/my%20report.pdf\") == (\nE   AssertionError: assert (404, {}, None, {}, {}) == (200, {}, 'se...ort.pdf'}, {})\nE     \nE     At index 0 diff: 404 != 200\nE     \nE     Full diff:\nE       (\nE     -     200,\nE     ?     ^ ^...\nE     \nE     ...Full output truncated (12 lines hidden), use '-vv' to show\n_________________________ test_method_not_allowed_405 __________________________\n/tests/test_outputs.py:34: in test_method_not_allowed_405\n    assert status == 405\nE   assert 404 == 405\n___________________ test_query_string_stripping_and_parsing ____________________\n/tests/test_outputs.py:48: in test_query_string_stripping_and_parsing\n    assert r.resolve(\"GET\", \"/search?q=hello%20world&page=2\") == (\nE   AssertionError: assert (404, {}, Non...hello world'}) == (200, {}, 'se...hello world'})\nE     \nE     At index 0 diff: 404 != 200\nE     \nE     Full diff:\nE       (\nE     -     200,\nE     ?     ^ ^...\nE     \nE     ...Full output truncated (11 lines hidden), use '-vv' to show\n______________________ test_trailing_slash_normalization _______________________\n/tests/test_outputs.py:58: in test_trailing_slash_normalization\n    assert r.resolve(\"GET\", \"/users/\") == (200, {}, \"list_users\", {}, {})\nE   AssertionError: assert (404, {}, None, {}, {}) == (200, {}, 'li...sers', {}, {})\nE     \nE     At index 0 diff: 404 != 200\nE     \nE     Full diff:\nE       (\nE     -     200,\nE     ?     ^ ^...\nE     \nE     ...Full output truncated (8 lines hidden), use '-vv' to show\n______________________ test_combined_precedence_and_query ______________________\n/tests/test_outputs.py:66: in test_combined_precedence_and_query\n    assert r.resolve(\"GET\", \"/api/v1/status/?verbose=1\") == (200, {}, \"v1_status\", {}, {\"verbose\": \"1\"})\nE   AssertionError: assert (404, {}, Non...erbose': '1'}) == (200, {}, 'v1...erbose': '1'})\nE     \nE     At index 0 diff: 404 != 200\nE     \nE     Full diff:\nE       (\nE     -     200,\nE     ?     ^ ^...\nE     \nE     ...Full output truncated (10 lines hidden), use '-vv' to show\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_smoke_passes - AssertionError: ========...\nFAILED ../tests/test_outputs.py::test_static_precedence_over_param - Assertio...\nFAILED ../tests/test_outputs.py::test_wildcard_and_url_decoding - AssertionEr...\nFAILED ../tests/test_outputs.py::test_method_not_allowed_405 - assert 404 == 405\nFAILED ../tests/test_outputs.py::test_query_string_stripping_and_parsing - As...\nFAILED ../tests/test_outputs.py::test_trailing_slash_normalization - Assertio...\nFAILED ../tests/test_outputs.py::test_combined_precedence_and_query - Asserti...\n========================= 7 failed, 1 passed in 0.25s ==========================\n\n"
+}

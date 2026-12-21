@@ -1,0 +1,4 @@
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends bash ca-certificates ripgrep file python3 && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+RUN printf 'FIXTURE_START\n' > implementation.txt

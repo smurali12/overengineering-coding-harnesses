@@ -1,0 +1,31 @@
+{
+  "model": "r1-distill-llama-8b",
+  "era": "modern_rl",
+  "config": "full",
+  "task": "config_merge_bugfix",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 3400.9,
+  "usage": {
+    "prompt_tokens": 38560,
+    "completion_tokens": 11493,
+    "reasoning_chars": 29677,
+    "cache_n_total": 32505,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 3,
+    "multi_block_turns": 4,
+    "ctx_trimmed_turns": 41,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 8,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [],
+  "failed_tests": [],
+  "pytest_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tests\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n_______________________ ERROR collecting test_outputs.py _______________________\nImportError while importing test module '/tests/test_outputs.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n/tests/test_outputs.py:4: in <module>\n    from config_loader import load_config\nE   ImportError: cannot import name 'load_config' from 'config_loader' (/app/config_loader.py)\n=========================== short test summary info ============================\nERROR ../tests/test_outputs.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.13s ===============================\n\n"
+}

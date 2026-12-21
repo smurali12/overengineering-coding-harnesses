@@ -1,0 +1,38 @@
+{
+  "model": "r1-distill-llama-8b",
+  "era": "modern_rl",
+  "config": "full",
+  "task": "json_log_stats",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 3617.79,
+  "usage": {
+    "prompt_tokens": 47122,
+    "completion_tokens": 12728,
+    "reasoning_chars": 28949,
+    "cache_n_total": 40128,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 25,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 6,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [],
+  "failed_tests": [
+    "test_schema_present",
+    "test_excluded_lines",
+    "test_total_events",
+    "test_endpoint_counts",
+    "test_endpoint_errors",
+    "test_endpoint_p95"
+  ],
+  "pytest_output": "hema_present\n    d = _load()\n/tests/test_outputs.py:38: in _load\n    assert p.exists(), \"/app/report.json missing\"\nE   AssertionError: /app/report.json missing\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/app/report.json').exists\n_____________________________ test_excluded_lines ______________________________\n/tests/test_outputs.py:48: in test_excluded_lines\n    assert _load()[\"excluded_lines\"] == _expected()[\"excluded_lines\"]\n/tests/test_outputs.py:38: in _load\n    assert p.exists(), \"/app/report.json missing\"\nE   AssertionError: /app/report.json missing\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/app/report.json').exists\n______________________________ test_total_events _______________________________\n/tests/test_outputs.py:52: in test_total_events\n    assert _load()[\"total_events\"] == _expected()[\"total_events\"]\n/tests/test_outputs.py:38: in _load\n    assert p.exists(), \"/app/report.json missing\"\nE   AssertionError: /app/report.json missing\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/app/report.json').exists\n_____________________________ test_endpoint_counts _____________________________\n/tests/test_outputs.py:56: in test_endpoint_counts\n    d = _load()[\"endpoints\"]\n/tests/test_outputs.py:38: in _load\n    assert p.exists(), \"/app/report.json missing\"\nE   AssertionError: /app/report.json missing\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/app/report.json').exists\n_____________________________ test_endpoint_errors _____________________________\n/tests/test_outputs.py:64: in test_endpoint_errors\n    d = _load()[\"endpoints\"]\n/tests/test_outputs.py:38: in _load\n    assert p.exists(), \"/app/report.json missing\"\nE   AssertionError: /app/report.json missing\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/app/report.json').exists\n______________________________ test_endpoint_p95 _______________________________\n/tests/test_outputs.py:72: in test_endpoint_p95\n    d = _load()[\"endpoints\"]\n/tests/test_outputs.py:38: in _load\n    assert p.exists(), \"/app/report.json missing\"\nE   AssertionError: /app/report.json missing\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/app/report.json').exists\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_schema_present - AssertionError: /app/r...\nFAILED ../tests/test_outputs.py::test_excluded_lines - AssertionError: /app/r...\nFAILED ../tests/test_outputs.py::test_total_events - AssertionError: /app/rep...\nFAILED ../tests/test_outputs.py::test_endpoint_counts - AssertionError: /app/...\nFAILED ../tests/test_outputs.py::test_endpoint_errors - AssertionError: /app/...\nFAILED ../tests/test_outputs.py::test_endpoint_p95 - AssertionError: /app/rep...\n============================== 6 failed in 0.05s ===============================\n\n"
+}

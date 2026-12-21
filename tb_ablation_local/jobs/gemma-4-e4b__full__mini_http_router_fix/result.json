@@ -1,0 +1,40 @@
+{
+  "model": "gemma-4-e4b",
+  "era": "modern_rl",
+  "config": "full",
+  "task": "mini_http_router_fix",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 2789.87,
+  "usage": {
+    "prompt_tokens": 48507,
+    "completion_tokens": 15142,
+    "reasoning_chars": 20321,
+    "cache_n_total": 17001,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 47,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 8,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [],
+  "failed_tests": [
+    "test_smoke_passes",
+    "test_static_precedence_over_param",
+    "test_wildcard_and_url_decoding",
+    "test_method_not_allowed_405",
+    "test_not_found_404",
+    "test_query_string_stripping_and_parsing",
+    "test_trailing_slash_normalization",
+    "test_combined_precedence_and_query"
+  ],
+  "pytest_output": "\nE     At index 0 diff: 'serve_file' != 200\nE     Right contains 3 more items, first extra item: 'serve_file'\nE     \nE     Full diff:\nE       (\nE     -     200,...\nE     \nE     ...Full output truncated (7 lines hidden), use '-vv' to show\n_________________________ test_method_not_allowed_405 __________________________\n/tests/test_outputs.py:33: in test_method_not_allowed_405\n    status, headers, handler, params, query = r.resolve(\"DELETE\", \"/items\")\nE   ValueError: not enough values to unpack (expected 5, got 2)\n______________________________ test_not_found_404 ______________________________\n/tests/test_outputs.py:42: in test_not_found_404\n    assert r.resolve(\"GET\", \"/unknown/path\") == (404, {}, None, {}, {})\nE   AssertionError: assert (None, {}) == (404, {}, None, {}, {})\nE     \nE     At index 0 diff: None != 404\nE     Right contains 3 more items, first extra item: None\nE     \nE     Full diff:\nE       (\nE     -     404,...\nE     \nE     ...Full output truncated (5 lines hidden), use '-vv' to show\n___________________ test_query_string_stripping_and_parsing ____________________\n/tests/test_outputs.py:48: in test_query_string_stripping_and_parsing\n    assert r.resolve(\"GET\", \"/search?q=hello%20world&page=2\") == (\nrouter/router.py:51: in resolve\n    match_result = self._match_segments(p_segs, r_segs, params)\nE   AttributeError: 'Router' object has no attribute '_match_segments'\n______________________ test_trailing_slash_normalization _______________________\n/tests/test_outputs.py:57: in test_trailing_slash_normalization\n    assert r.resolve(\"GET\", \"/\") == (200, {}, \"root\", {}, {})\nrouter/router.py:51: in resolve\n    match_result = self._match_segments(p_segs, r_segs, params)\nE   AttributeError: 'Router' object has no attribute '_match_segments'\n______________________ test_combined_precedence_and_query ______________________\n/tests/test_outputs.py:66: in test_combined_precedence_and_query\n    assert r.resolve(\"GET\", \"/api/v1/status/?verbose=1\") == (200, {}, \"v1_status\", {}, {\"verbose\": \"1\"})\nrouter/router.py:51: in resolve\n    match_result = self._match_segments(p_segs, r_segs, params)\nE   AttributeError: 'Router' object has no attribute '_match_segments'\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_smoke_passes - AssertionError: ========...\nFAILED ../tests/test_outputs.py::test_static_precedence_over_param - Attribut...\nFAILED ../tests/test_outputs.py::test_wildcard_and_url_decoding - AssertionEr...\nFAILED ../tests/test_outputs.py::test_method_not_allowed_405 - ValueError: no...\nFAILED ../tests/test_outputs.py::test_not_found_404 - AssertionError: assert ...\nFAILED ../tests/test_outputs.py::test_query_string_stripping_and_parsing - At...\nFAILED ../tests/test_outputs.py::test_trailing_slash_normalization - Attribut...\nFAILED ../tests/test_outputs.py::test_combined_precedence_and_query - Attribu...\n============================== 8 failed in 0.27s ===============================\n\n"
+}

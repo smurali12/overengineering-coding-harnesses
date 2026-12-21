@@ -1,0 +1,41 @@
+{
+  "model": "qwen2.5-7b",
+  "era": "pre_rl",
+  "config": "full",
+  "task": "interval_ledger_bugfix",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 803.59,
+  "usage": {
+    "prompt_tokens": 38577,
+    "completion_tokens": 3015,
+    "reasoning_chars": 0,
+    "cache_n_total": 34112,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 5,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 2,
+  "total": 8,
+  "frac": 0.25,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_split_exact_midnight_end",
+    "test_refund_clamped_to_zero"
+  ],
+  "failed_tests": [
+    "test_starter_tests_pass",
+    "test_overlap_merge",
+    "test_touching_intervals_merge",
+    "test_unsorted_late_intervals",
+    "test_split_across_midnight",
+    "test_end_to_end_complex"
+  ],
+  "pytest_output": "tervals([Interval(10, 50), Interval(20, 40)]) == [Interval(10, 50)]\nE   AssertionError: assert [Interval(sta...t=20, end=40)] == [Interval(start=10, end=50)]\nE     \nE     Left contains one more item: Interval(start=20, end=40)\nE     \nE     Full diff:\nE       [\nE           Interval(\nE               start=10,...\nE     \nE     ...Full output truncated (7 lines hidden), use '-vv' to show\n________________________ test_touching_intervals_merge _________________________\n/tests/test_outputs.py:20: in test_touching_intervals_merge\n    assert merge_intervals([Interval(100, 200), Interval(200, 300), Interval(300, 350)]) == [Interval(100, 350)]\nE   AssertionError: assert [Interval(sta...300, end=350)] == [Interval(start=100, end=350)]\nE     \nE     At index 0 diff: Interval(start=100, end=200) != Interval(start=100, end=350)\nE     Left contains 2 more items, first extra item: Interval(start=200, end=300)\nE     \nE     Full diff:\nE       [\nE           Interval(...\nE     \nE     ...Full output truncated (12 lines hidden), use '-vv' to show\n_________________________ test_unsorted_late_intervals _________________________\n/tests/test_outputs.py:25: in test_unsorted_late_intervals\n    assert merge_intervals(ivs) == [Interval(100, 600)]\nE   AssertionError: assert [Interval(sta...150, end=520)] == [Interval(start=100, end=600)]\nE     \nE     At index 0 diff: Interval(start=500, end=600) != Interval(start=100, end=600)\nE     Left contains 2 more items, first extra item: Interval(start=100, end=200)\nE     \nE     Full diff:\nE       [\nE           Interval(...\nE     \nE     ...Full output truncated (15 lines hidden), use '-vv' to show\n__________________________ test_split_across_midnight __________________________\n/tests/test_outputs.py:29: in test_split_across_midnight\n    assert split_by_day(Interval(86000, 87000)) == [(0, 400), (1, 600)]\nE   AssertionError: assert [(0, 1000)] == [(0, 400), (1, 600)]\nE     \nE     At index 0 diff: (0, 1000) != (0, 400)\nE     Right contains one more item: (1, 600)\nE     \nE     Full diff:\nE       [\nE           (...\nE     \nE     ...Full output truncated (11 lines hidden), use '-vv' to show\n___________________________ test_end_to_end_complex ____________________________\n/tests/test_outputs.py:54: in test_end_to_end_complex\n    assert res[(\"acct1\", 0)] == 1200  # 85000..86400 = 1400 - 200\nE   assert 1300 == 1200\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_starter_tests_pass - AssertionError: ==...\nFAILED ../tests/test_outputs.py::test_overlap_merge - AssertionError: assert ...\nFAILED ../tests/test_outputs.py::test_touching_intervals_merge - AssertionErr...\nFAILED ../tests/test_outputs.py::test_unsorted_late_intervals - AssertionErro...\nFAILED ../tests/test_outputs.py::test_split_across_midnight - AssertionError:...\nFAILED ../tests/test_outputs.py::test_end_to_end_complex - assert 1300 == 1200\n========================= 6 failed, 2 passed in 0.25s ==========================\n\n"
+}

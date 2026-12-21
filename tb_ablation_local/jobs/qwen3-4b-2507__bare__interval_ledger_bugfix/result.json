@@ -1,0 +1,41 @@
+{
+  "model": "qwen3-4b-2507",
+  "era": "modern_rl",
+  "config": "bare",
+  "task": "interval_ledger_bugfix",
+  "stop_reason": "done",
+  "error": null,
+  "turns": 6,
+  "wall_sec": 291.27,
+  "usage": {
+    "prompt_tokens": 9825,
+    "completion_tokens": 1952,
+    "reasoning_chars": 0,
+    "cache_n_total": 7377,
+    "calls": 6,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 1,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 3,
+  "total": 8,
+  "frac": 0.375,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_starter_tests_pass",
+    "test_overlap_merge",
+    "test_split_exact_midnight_end"
+  ],
+  "failed_tests": [
+    "test_touching_intervals_merge",
+    "test_unsorted_late_intervals",
+    "test_split_across_midnight",
+    "test_refund_clamped_to_zero",
+    "test_end_to_end_complex"
+  ],
+  "pytest_output": "     [ 62%]\n../tests/test_outputs.py::test_split_exact_midnight_end PASSED           [ 75%]\n../tests/test_outputs.py::test_refund_clamped_to_zero FAILED             [ 87%]\n../tests/test_outputs.py::test_end_to_end_complex FAILED                 [100%]\n\n=================================== FAILURES ===================================\n________________________ test_touching_intervals_merge _________________________\n/tests/test_outputs.py:20: in test_touching_intervals_merge\n    assert merge_intervals([Interval(100, 200), Interval(200, 300), Interval(300, 350)]) == [Interval(100, 350)]\nE   AssertionError: assert [Interval(sta...300, end=350)] == [Interval(start=100, end=350)]\nE     \nE     At index 0 diff: Interval(start=100, end=200) != Interval(start=100, end=350)\nE     Left contains 2 more items, first extra item: Interval(start=200, end=300)\nE     \nE     Full diff:\nE       [\nE           Interval(...\nE     \nE     ...Full output truncated (12 lines hidden), use '-vv' to show\n_________________________ test_unsorted_late_intervals _________________________\n/tests/test_outputs.py:25: in test_unsorted_late_intervals\n    assert merge_intervals(ivs) == [Interval(100, 600)]\nE   AssertionError: assert [Interval(start=500, end=600)] == [Interval(start=100, end=600)]\nE     \nE     At index 0 diff: Interval(start=500, end=600) != Interval(start=100, end=600)\nE     \nE     Full diff:\nE       [\nE           Interval(\nE     -         start=100,...\nE     \nE     ...Full output truncated (6 lines hidden), use '-vv' to show\n__________________________ test_split_across_midnight __________________________\n/tests/test_outputs.py:29: in test_split_across_midnight\n    assert split_by_day(Interval(86000, 87000)) == [(0, 400), (1, 600)]\nE   AssertionError: assert [(0, 1000)] == [(0, 400), (1, 600)]\nE     \nE     At index 0 diff: (0, 1000) != (0, 400)\nE     Right contains one more item: (1, 600)\nE     \nE     Full diff:\nE       [\nE           (...\nE     \nE     ...Full output truncated (11 lines hidden), use '-vv' to show\n_________________________ test_refund_clamped_to_zero __________________________\n/tests/test_outputs.py:39: in test_refund_clamped_to_zero\n    assert res[(\"a1\", 0)] == 0\nE   assert -400 == 0\n___________________________ test_end_to_end_complex ____________________________\n/tests/test_outputs.py:54: in test_end_to_end_complex\n    assert res[(\"acct1\", 0)] == 1200  # 85000..86400 = 1400 - 200\nE   assert 200 == 1200\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_touching_intervals_merge - AssertionErr...\nFAILED ../tests/test_outputs.py::test_unsorted_late_intervals - AssertionErro...\nFAILED ../tests/test_outputs.py::test_split_across_midnight - AssertionError:...\nFAILED ../tests/test_outputs.py::test_refund_clamped_to_zero - assert -400 == 0\nFAILED ../tests/test_outputs.py::test_end_to_end_complex - assert 200 == 1200\n========================= 5 failed, 3 passed in 0.23s ==========================\n\n"
+}

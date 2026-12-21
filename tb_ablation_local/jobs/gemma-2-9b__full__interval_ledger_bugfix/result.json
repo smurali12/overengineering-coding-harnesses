@@ -1,0 +1,41 @@
+{
+  "model": "gemma-2-9b",
+  "era": "pre_rl",
+  "config": "full",
+  "task": "interval_ledger_bugfix",
+  "stop_reason": "done",
+  "error": null,
+  "turns": 12,
+  "wall_sec": 676.43,
+  "usage": {
+    "prompt_tokens": 20279,
+    "completion_tokens": 1295,
+    "reasoning_chars": 0,
+    "cache_n_total": 12230,
+    "calls": 13,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 4,
+  "total": 8,
+  "frac": 0.5,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_overlap_merge",
+    "test_touching_intervals_merge",
+    "test_unsorted_late_intervals",
+    "test_refund_clamped_to_zero"
+  ],
+  "failed_tests": [
+    "test_starter_tests_pass",
+    "test_split_across_midnight",
+    "test_split_exact_midnight_end",
+    "test_end_to_end_complex"
+  ],
+  "pytest_output": "_invoice - AssertionError: assert {('a1...\nE     ========================= 1 failed, 1 passed in 0.02s ==========================\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['pytest', '/app/tests/test_basic.py'], returncode=1, stdout=\"============================= test session starts ==============================\\nplatform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0\\nrootdir: /app\\ncollected 2 items\\n\\ntests/test_basic.py .F                                                   [100%]\\n\\n=================================== FAILURES ===================================\\n______________________________ test_basic_invoice ______________________________\\n\\n    def test_basic_invoice():\\n        res = compute_daily_invoices([UsageEvent('a1', 100, 250)], [Refund('a1', 0, 50)])\\n>       assert res == {('a1', 0): 100}\\nE       AssertionError: assert {('a1', 0): 200} == {('a1', 0): 100}\\nE         \\nE         Differing items:\\nE         {('a1', 0): 200} != {('a1', 0): 100}\\nE         Use -v to get more diff\\n\\ntests/test_basic.py:16: AssertionError\\n=========================== short test summary info ============================\\nFAILED tests/test_basic.py::test_basic_invoice - AssertionError: assert {('a1...\\n========================= 1 failed, 1 passed in 0.02s ==========================\\n\", stderr='').returncode\n__________________________ test_split_across_midnight __________________________\n/tests/test_outputs.py:29: in test_split_across_midnight\n    assert split_by_day(Interval(86000, 87000)) == [(0, 400), (1, 600)]\nE   AssertionError: assert [(0, 86400), (1, 600)] == [(0, 400), (1, 600)]\nE     \nE     At index 0 diff: (0, 86400) != (0, 400)\nE     \nE     Full diff:\nE       [\nE           (\nE               0,...\nE     \nE     ...Full output truncated (9 lines hidden), use '-vv' to show\n________________________ test_split_exact_midnight_end _________________________\n/tests/test_outputs.py:33: in test_split_exact_midnight_end\n    assert split_by_day(Interval(86000, 86400)) == [(0, 400)]\nE   AssertionError: assert [(0, 86400)] == [(0, 400)]\nE     \nE     At index 0 diff: (0, 86400) != (0, 400)\nE     \nE     Full diff:\nE       [\nE           (\nE               0,...\nE     \nE     ...Full output truncated (5 lines hidden), use '-vv' to show\n___________________________ test_end_to_end_complex ____________________________\n/tests/test_outputs.py:54: in test_end_to_end_complex\n    assert res[(\"acct1\", 0)] == 1200  # 85000..86400 = 1400 - 200\nE   assert 86200 == 1200\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_starter_tests_pass - AssertionError: ==...\nFAILED ../tests/test_outputs.py::test_split_across_midnight - AssertionError:...\nFAILED ../tests/test_outputs.py::test_split_exact_midnight_end - AssertionErr...\nFAILED ../tests/test_outputs.py::test_end_to_end_complex - assert 86200 == 1200\n========================= 4 failed, 4 passed in 0.23s ==========================\n\n"
+}

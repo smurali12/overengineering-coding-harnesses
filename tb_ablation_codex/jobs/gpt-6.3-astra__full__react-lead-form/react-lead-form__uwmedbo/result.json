@@ -1,0 +1,162 @@
+{
+    "schema_version": 1,
+    "id": "3739a5aa-9303-4a48-8af0-8e1affb1f6d3",
+    "task_name": "terminal-bench/react-lead-form",
+    "trial_name": "react-lead-form__uwmedbo",
+    "trial_uri": "file://<repo>/tb_ablation_codex/jobs/gpt-6.3-astra__full__react-lead-form/react-lead-form__uwmedbo",
+    "task_id": {
+        "path": "/private/tmp/claude-501/s/437340258566/scratchpad/dl/tb/tasks/react-lead-form"
+    },
+    "source": null,
+    "task_checksum": "0e99e296cc9a46ef9cdf83ff0df132278328ea044fb21a2e6f19fbbc8e9ce520",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/private/tmp/claude-501/s/437340258566/scratchpad/dl/tb/tasks/react-lead-form",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "react-lead-form__uwmedbo",
+        "trials_dir": "<repo>/tb_ablation_codex/jobs/gpt-6.3-astra__full__react-lead-form",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "codex_ablation_agent:CodexAblationAgent",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "model": "gpt-6.3-astra"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "ignore",
+            "memory_enforcement_policy": "ignore",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "b6c0b855-dc02-4631-8ff9-7eb6c4fb3340",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "codex-ablation-agent",
+        "version": "0.1.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": 399369,
+        "n_cache_tokens": 137984,
+        "n_output_tokens": 17454,
+        "cost_usd": 0.0,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "stop_reason": "done",
+            "error": null,
+            "turns": 16,
+            "wall_sec": 461.08596181869507,
+            "paused_sec": 0.0,
+            "config": {
+                "model": "gpt-6.3-astra",
+                "tips": true,
+                "plan": true,
+                "truncate": true,
+                "verify": true,
+                "window": 0,
+                "max_turns": 30,
+                "system": "base",
+                "labels": true,
+                "nudges": true
+            },
+            "usage": {
+                "input": 261385,
+                "cache_read": 137984,
+                "cache_write": 0,
+                "output": 17454,
+                "cost_usd": 0.0,
+                "calls": 18,
+                "model_ids": [
+                    "gpt-6.3-astra"
+                ],
+                "safeguard_flags": 0,
+                "output_cap_hits": 0,
+                "call_timeouts": 0,
+                "tool_attempts": 0,
+                "thinking": 0,
+                "reasoning_in_output": 1999
+            }
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-13T03:53:19.402204Z",
+    "finished_at": "2026-12-13T04:03:17.923522Z",
+    "environment_setup": {
+        "started_at": "2026-12-13T03:53:19.442336Z",
+        "finished_at": "2026-12-13T03:53:25.607863Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-13T03:53:25.608116Z",
+        "finished_at": "2026-12-13T03:53:25.608481Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-13T03:53:25.608817Z",
+        "finished_at": "2026-12-13T04:01:06.701575Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-13T04:01:18.612176Z",
+        "finished_at": "2026-12-13T04:03:17.922976Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

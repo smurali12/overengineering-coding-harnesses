@@ -1,0 +1,72 @@
+{
+  "cohort": "researcheval-opencode-native-baseline-v1",
+  "launchable": true,
+  "opencode_version": "2.5.1",
+  "opencode_commit": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+  "harbor_version": "0.28.0",
+  "benchmark_version": "4.1.0",
+  "benchmark_commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "authentication": "chatgpt_plus_only",
+  "concurrency": 1,
+  "active_seconds": 1500,
+  "resource_policy": "ignore_cpu_memory",
+  "verifier": "official_unmodified",
+  "cells": [
+    {
+      "cell": "0000",
+      "task": "embedding-drift-monitor",
+      "task_digest": "sha256:17b47841066dd694f5fe17a8bcd938997bd50747f0e8950287faee96aedf9f89",
+      "model": "gpt-6-sol",
+      "trial": 1,
+      "condition": "native_baseline",
+      "effort": "high",
+      "selector": "openai/gpt-6-sol#high"
+    },
+    {
+      "cell": "0001",
+      "task": "embedding-drift-monitor",
+      "task_digest": "sha256:17b47841066dd694f5fe17a8bcd938997bd50747f0e8950287faee96aedf9f89",
+      "model": "gpt-6.2-sol",
+      "trial": 1,
+      "condition": "native_baseline",
+      "effort": "high",
+      "selector": "openai/gpt-6.2-sol#high"
+    },
+    {
+      "cell": "0002",
+      "task": "session-window-debug",
+      "task_digest": "sha256:3668ea46bf3a8361cc0d908757acb114ade3bfc7ff5fa18c3033c3e8163f9f2a",
+      "model": "gpt-6-sol",
+      "trial": 1,
+      "condition": "native_baseline",
+      "effort": "high",
+      "selector": "openai/gpt-6-sol#high"
+    },
+    {
+      "cell": "0003",
+      "task": "session-window-debug",
+      "task_digest": "sha256:3668ea46bf3a8361cc0d908757acb114ade3bfc7ff5fa18c3033c3e8163f9f2a",
+      "model": "gpt-6.2-sol",
+      "trial": 1,
+      "condition": "native_baseline",
+      "effort": "high",
+      "selector": "openai/gpt-6.2-sol#high"
+    }
+  ],
+  "launchable_after_explicit_approval": true,
+  "execution_backend": "execution-backend-v3",
+  "transport": "native HTTP (chatgpt-token-sharing)",
+  "compaction": "native summary",
+  "fixed_title": "Subscription transport smoke",
+  "reasoning_effort": "high",
+  "automatic_harbor_retries": 0,
+  "interrupted_attempt_policy": "preserve; fresh task and session; never combine",
+  "checkpoint_policy": "valid scored cells including reward zero are never rerun",
+  "controller": {
+    "cpus": 1,
+    "memory_mb": 1024
+  },
+  "network_overlay": "network.yaml",
+  "approval_required": true,
+  "execution_gate": "explicit --run flag"
+}

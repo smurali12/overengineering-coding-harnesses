@@ -1,0 +1,38 @@
+{
+  "model": "gemma-4-e4b",
+  "era": "modern_rl",
+  "config": "full",
+  "task": "csv_cleaner_cli",
+  "stop_reason": "done",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 1311.9,
+  "usage": {
+    "prompt_tokens": 45102,
+    "completion_tokens": 9048,
+    "reasoning_chars": 13234,
+    "cache_n_total": 32287,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 27,
+    "ctx_overflow_events": 0
+  },
+  "passed": 6,
+  "total": 6,
+  "frac": 1.0,
+  "reward": 1.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_script_runs_cleanly",
+    "test_header_and_no_bom",
+    "test_sorted_regions",
+    "test_unknown_region",
+    "test_east_and_north",
+    "test_west_currency_and_decimals"
+  ],
+  "failed_tests": [],
+  "pytest_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tests\ncollecting ... collected 6 items\n\n../tests/test_outputs.py::test_script_runs_cleanly PASSED                [ 16%]\n../tests/test_outputs.py::test_header_and_no_bom PASSED                  [ 33%]\n../tests/test_outputs.py::test_sorted_regions PASSED                     [ 50%]\n../tests/test_outputs.py::test_unknown_region PASSED                     [ 66%]\n../tests/test_outputs.py::test_east_and_north PASSED                     [ 83%]\n../tests/test_outputs.py::test_west_currency_and_decimals PASSED         [100%]\n\n============================== 6 passed in 0.04s ===============================\n\n"
+}

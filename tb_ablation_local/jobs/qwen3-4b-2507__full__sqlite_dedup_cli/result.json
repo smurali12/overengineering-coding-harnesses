@@ -1,0 +1,39 @@
+{
+  "model": "qwen3-4b-2507",
+  "era": "modern_rl",
+  "config": "full",
+  "task": "sqlite_dedup_cli",
+  "stop_reason": "done",
+  "error": null,
+  "turns": 8,
+  "wall_sec": 314.76,
+  "usage": {
+    "prompt_tokens": 13703,
+    "completion_tokens": 1919,
+    "reasoning_chars": 0,
+    "cache_n_total": 11192,
+    "calls": 9,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 3,
+  "total": 6,
+  "frac": 0.5,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_no_orphan_orders",
+    "test_amount_conservation",
+    "test_idempotent"
+  ],
+  "failed_tests": [
+    "test_users_deduped_and_normalized",
+    "test_orders_reassigned",
+    "test_dates_iso"
+  ],
+  "pytest_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tests\ncollecting ... collected 6 items\n\n../tests/test_outputs.py::test_users_deduped_and_normalized FAILED       [ 16%]\n../tests/test_outputs.py::test_orders_reassigned FAILED                  [ 33%]\n../tests/test_outputs.py::test_dates_iso FAILED                          [ 50%]\n../tests/test_outputs.py::test_no_orphan_orders PASSED                   [ 66%]\n../tests/test_outputs.py::test_amount_conservation PASSED                [ 83%]\n../tests/test_outputs.py::test_idempotent PASSED                         [100%]\n\n=================================== FAILURES ===================================\n______________________ test_users_deduped_and_normalized _______________________\n/tests/test_outputs.py:16: in test_users_deduped_and_normalized\n    assert rows == [(1, \"alice@example.com\"), (2, \"bob@example.com\"), (6, \"carol@corp.io\")]\nE   AssertionError: assert [(1, 'Alice@E...rol@corp.io')] == [(1, 'alice@e...rol@corp.io')]\nE     \nE     At index 0 diff: (1, 'Alice@Example.com') != (1, 'alice@example.com')\nE     Left contains 3 more items, first extra item: (4, 'ALICE@EXAMPLE.COM')\nE     \nE     Full diff:\nE       [\nE           (...\nE     \nE     ...Full output truncated (27 lines hidden), use '-vv' to show\n____________________________ test_orders_reassigned ____________________________\n/tests/test_outputs.py:21: in test_orders_reassigned\n    assert by_id == {10: 1, 11: 1, 12: 1, 13: 2, 14: 2, 15: 6}\nE   AssertionError: assert {10: 1, 11: 3...4, 13: 2, ...} == {10: 1, 11: 1...1, 13: 2, ...}\nE     \nE     Omitting 3 identical items, use -vv to show\nE     Differing items:\nE     {11: 3} != {11: 1}\nE     {12: 4} != {12: 1}\nE     {14: 5} != {14: 2}\nE     ...\nE     \nE     ...Full output truncated (18 lines hidden), use '-vv' to show\n________________________________ test_dates_iso ________________________________\n/tests/test_outputs.py:26: in test_dates_iso\n    assert dates == {\nE   AssertionError: assert {10: '2025-01...14/2025', ...} == {10: '2025-01...5-02-14', ...}\nE     \nE     Omitting 2 identical items, use -vv to show\nE     Differing items:\nE     {11: '01/06/2025'} != {11: '2025-01-06'}\nE     {12: '2025/01/07'} != {12: '2025-01-07'}\nE     {13: '02/14/2025'} != {13: '2025-02-14'}\nE     {15: '2025/03/09'} != {15: '2025-03-09'}...\nE     \nE     ...Full output truncated (18 lines hidden), use '-vv' to show\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_users_deduped_and_normalized - Assertio...\nFAILED ../tests/test_outputs.py::test_orders_reassigned - AssertionError: ass...\nFAILED ../tests/test_outputs.py::test_dates_iso - AssertionError: assert {10:...\n========================= 3 failed, 3 passed in 0.08s ==========================\n\n"
+}

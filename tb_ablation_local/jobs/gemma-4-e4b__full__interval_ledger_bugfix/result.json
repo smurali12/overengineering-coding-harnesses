@@ -1,0 +1,40 @@
+{
+  "model": "gemma-4-e4b",
+  "era": "modern_rl",
+  "config": "full",
+  "task": "interval_ledger_bugfix",
+  "stop_reason": "done",
+  "error": null,
+  "turns": 7,
+  "wall_sec": 553.27,
+  "usage": {
+    "prompt_tokens": 13565,
+    "completion_tokens": 3538,
+    "reasoning_chars": 7122,
+    "cache_n_total": 9752,
+    "calls": 8,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 8,
+  "total": 8,
+  "frac": 1.0,
+  "reward": 1.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_starter_tests_pass",
+    "test_overlap_merge",
+    "test_touching_intervals_merge",
+    "test_unsorted_late_intervals",
+    "test_split_across_midnight",
+    "test_split_exact_midnight_end",
+    "test_refund_clamped_to_zero",
+    "test_end_to_end_complex"
+  ],
+  "failed_tests": [],
+  "pytest_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tests\ncollecting ... collected 8 items\n\n../tests/test_outputs.py::test_starter_tests_pass PASSED                 [ 12%]\n../tests/test_outputs.py::test_overlap_merge PASSED                      [ 25%]\n../tests/test_outputs.py::test_touching_intervals_merge PASSED           [ 37%]\n../tests/test_outputs.py::test_unsorted_late_intervals PASSED            [ 50%]\n../tests/test_outputs.py::test_split_across_midnight PASSED              [ 62%]\n../tests/test_outputs.py::test_split_exact_midnight_end PASSED           [ 75%]\n../tests/test_outputs.py::test_refund_clamped_to_zero PASSED             [ 87%]\n../tests/test_outputs.py::test_end_to_end_complex PASSED                 [100%]\n\n============================== 8 passed in 0.22s ===============================\n\n"
+}

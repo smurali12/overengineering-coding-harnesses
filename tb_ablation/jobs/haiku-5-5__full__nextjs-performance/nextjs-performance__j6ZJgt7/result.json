@@ -1,0 +1,154 @@
+{
+    "schema_version": 1,
+    "id": "6b72f451-5d13-4fa3-b80f-2ed7fefeeae2",
+    "task_name": "terminal-bench/nextjs-performance",
+    "trial_name": "nextjs-performance__j6ZJgt7",
+    "trial_uri": "file://<repo>/tb_ablation/jobs/haiku-5-5__full__nextjs-performance/nextjs-performance__j6ZJgt7",
+    "task_id": {
+        "path": "/private/tmp/claude-501/s/437340258566/scratchpad/dl/tb/tasks/nextjs-performance"
+    },
+    "source": null,
+    "task_checksum": "510011f21d3ad2509c82b5c95d1f291438ccb79051c3f46279a6e9cf91fe1729",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/private/tmp/claude-501/s/437340258566/scratchpad/dl/tb/tasks/nextjs-performance",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "nextjs-performance__j6ZJgt7",
+        "trials_dir": "<repo>/tb_ablation/jobs/haiku-5-5__full__nextjs-performance",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "ablation_agent:AblationAgent",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "model": "claude-haiku-5-5"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "ignore",
+            "memory_enforcement_policy": "ignore",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "b883b285-0b44-40eb-a0ca-1ccee5e1317b",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "ablation-agent",
+        "version": "0.1.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": 471873,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 37243,
+        "cost_usd": 0.11299110000000001,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "stop_reason": "done",
+            "error": null,
+            "turns": 23,
+            "wall_sec": 457.26111602783203,
+            "paused_sec": 0.0,
+            "config": {
+                "model": "claude-haiku-5-5",
+                "tips": true,
+                "plan": true,
+                "truncate": true,
+                "verify": true,
+                "window": 0,
+                "max_turns": 30
+            },
+            "usage": {
+                "input": 50,
+                "cache_read": 0,
+                "cache_write": 471823,
+                "output": 37243,
+                "cost_usd": 0.11299110000000001,
+                "calls": 25,
+                "model_ids": [
+                    "claude-haiku-5-5"
+                ],
+                "safeguard_flags": 0
+            }
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-10T05:48:55.498194Z",
+    "finished_at": "2026-12-10T05:59:16.997731Z",
+    "environment_setup": {
+        "started_at": "2026-12-10T05:48:55.560173Z",
+        "finished_at": "2026-12-10T05:49:04.051814Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-10T05:49:04.052142Z",
+        "finished_at": "2026-12-10T05:49:04.052498Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-10T05:49:04.052980Z",
+        "finished_at": "2026-12-10T05:56:41.323874Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-10T05:56:55.543695Z",
+        "finished_at": "2026-12-10T05:59:16.997602Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

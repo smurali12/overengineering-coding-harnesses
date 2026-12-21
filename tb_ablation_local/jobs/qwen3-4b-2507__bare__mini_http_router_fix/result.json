@@ -1,0 +1,40 @@
+{
+  "model": "qwen3-4b-2507",
+  "era": "modern_rl",
+  "config": "bare",
+  "task": "mini_http_router_fix",
+  "stop_reason": "done",
+  "error": null,
+  "turns": 4,
+  "wall_sec": 487.27,
+  "usage": {
+    "prompt_tokens": 6460,
+    "completion_tokens": 2961,
+    "reasoning_chars": 0,
+    "cache_n_total": 3140,
+    "calls": 4,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 1,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 8,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [],
+  "failed_tests": [
+    "test_smoke_passes",
+    "test_static_precedence_over_param",
+    "test_wildcard_and_url_decoding",
+    "test_method_not_allowed_405",
+    "test_not_found_404",
+    "test_query_string_stripping_and_parsing",
+    "test_trailing_slash_normalization",
+    "test_combined_precedence_and_query"
+  ],
+  "pytest_output": "_____\\n\\n    def test_smoke_basic():\\n        r = Router()\\n>       r.add('GET', '/health', 'health_check')\\nE       AttributeError: 'Router' object has no attribute 'add'\\n\\nrouter/test_smoke.py:6: AttributeError\\n=========================== short test summary info ============================\\nFAILED router/test_smoke.py::test_smoke_basic - AttributeError: 'Router' obje...\\n============================== 1 failed in 0.02s ===============================\\n\", stderr='').returncode\n______________________ test_static_precedence_over_param _______________________\n/tests/test_outputs.py:15: in test_static_precedence_over_param\n    r.add(\"GET\", \"/users/:id\", \"user_by_id\")\nE   AttributeError: 'Router' object has no attribute 'add'\n________________________ test_wildcard_and_url_decoding ________________________\n/tests/test_outputs.py:23: in test_wildcard_and_url_decoding\n    r.add(\"GET\", \"/files/*filepath\", \"serve_file\")\nE   AttributeError: 'Router' object has no attribute 'add'\n_________________________ test_method_not_allowed_405 __________________________\n/tests/test_outputs.py:31: in test_method_not_allowed_405\n    r.add(\"POST\", \"/items\", \"create_item\")\nE   AttributeError: 'Router' object has no attribute 'add'\n______________________________ test_not_found_404 ______________________________\n/tests/test_outputs.py:41: in test_not_found_404\n    r.add(\"GET\", \"/items\", \"list_items\")\nE   AttributeError: 'Router' object has no attribute 'add'\n___________________ test_query_string_stripping_and_parsing ____________________\n/tests/test_outputs.py:47: in test_query_string_stripping_and_parsing\n    r.add(\"GET\", \"/search\", \"search\")\nE   AttributeError: 'Router' object has no attribute 'add'\n______________________ test_trailing_slash_normalization _______________________\n/tests/test_outputs.py:55: in test_trailing_slash_normalization\n    r.add(\"GET\", \"/\", \"root\")\nE   AttributeError: 'Router' object has no attribute 'add'\n______________________ test_combined_precedence_and_query ______________________\n/tests/test_outputs.py:63: in test_combined_precedence_and_query\n    r.add(\"GET\", \"/api/*rest\", \"catch_all\")\nE   AttributeError: 'Router' object has no attribute 'add'\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_smoke_passes - AssertionError: ========...\nFAILED ../tests/test_outputs.py::test_static_precedence_over_param - Attribut...\nFAILED ../tests/test_outputs.py::test_wildcard_and_url_decoding - AttributeEr...\nFAILED ../tests/test_outputs.py::test_method_not_allowed_405 - AttributeError...\nFAILED ../tests/test_outputs.py::test_not_found_404 - AttributeError: 'Router...\nFAILED ../tests/test_outputs.py::test_query_string_stripping_and_parsing - At...\nFAILED ../tests/test_outputs.py::test_trailing_slash_normalization - Attribut...\nFAILED ../tests/test_outputs.py::test_combined_precedence_and_query - Attribu...\n============================== 8 failed in 0.24s ===============================\n\n"
+}

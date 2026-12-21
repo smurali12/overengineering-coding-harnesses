@@ -1,0 +1,38 @@
+{
+  "model": "gemma-2-9b",
+  "era": "pre_rl",
+  "config": "full",
+  "task": "csv_cleaner_cli",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 1244.81,
+  "usage": {
+    "prompt_tokens": 30117,
+    "completion_tokens": 2212,
+    "reasoning_chars": 0,
+    "cache_n_total": 19810,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 6,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [],
+  "failed_tests": [
+    "test_script_runs_cleanly",
+    "test_header_and_no_bom",
+    "test_sorted_regions",
+    "test_unknown_region",
+    "test_east_and_north",
+    "test_west_currency_and_decimals"
+  ],
+  "pytest_output": "clean_sales.py\", line 25, in <module>\\n    main()\\n  File \"/app/clean_sales.py\", line 14, in main\\n    r = row[\\'region\\']\\n        ~~~^^^^^^^^^^\\nKeyError: \\'region\\'\\n').returncode\n____________________________ test_header_and_no_bom ____________________________\n/tests/test_outputs.py:19: in test_header_and_no_bom\n    raw = Path(\"/app/totals.csv\").read_text(encoding=\"utf-8\")\n/usr/local/lib/python3.12/pathlib.py:1027: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n/usr/local/lib/python3.12/pathlib.py:1013: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\nE   FileNotFoundError: [Errno 2] No such file or directory: '/app/totals.csv'\n_____________________________ test_sorted_regions ______________________________\n/tests/test_outputs.py:25: in test_sorted_regions\n    regs = [r[0] for r in _rows()[1:]]\n/tests/test_outputs.py:8: in _rows\n    assert p.exists(), \"/app/totals.csv missing\"\nE   AssertionError: /app/totals.csv missing\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/app/totals.csv').exists\n_____________________________ test_unknown_region ______________________________\n/tests/test_outputs.py:30: in test_unknown_region\n    by_r = {r[0]: r for r in _rows()[1:]}\n/tests/test_outputs.py:8: in _rows\n    assert p.exists(), \"/app/totals.csv missing\"\nE   AssertionError: /app/totals.csv missing\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/app/totals.csv').exists\n_____________________________ test_east_and_north ______________________________\n/tests/test_outputs.py:35: in test_east_and_north\n    by_r = {r[0]: r for r in _rows()[1:]}\n/tests/test_outputs.py:8: in _rows\n    assert p.exists(), \"/app/totals.csv missing\"\nE   AssertionError: /app/totals.csv missing\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/app/totals.csv').exists\n_______________________ test_west_currency_and_decimals ________________________\n/tests/test_outputs.py:41: in test_west_currency_and_decimals\n    by_r = {r[0]: r for r in _rows()[1:]}\n/tests/test_outputs.py:8: in _rows\n    assert p.exists(), \"/app/totals.csv missing\"\nE   AssertionError: /app/totals.csv missing\nE   assert False\nE    +  where False = exists()\nE    +    where exists = PosixPath('/app/totals.csv').exists\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_script_runs_cleanly - AssertionError: T...\nFAILED ../tests/test_outputs.py::test_header_and_no_bom - FileNotFoundError: ...\nFAILED ../tests/test_outputs.py::test_sorted_regions - AssertionError: /app/t...\nFAILED ../tests/test_outputs.py::test_unknown_region - AssertionError: /app/t...\nFAILED ../tests/test_outputs.py::test_east_and_north - AssertionError: /app/t...\nFAILED ../tests/test_outputs.py::test_west_currency_and_decimals - AssertionE...\n============================== 6 failed in 0.08s ===============================\n\n"
+}

@@ -1,0 +1,33 @@
+{
+  "model": "llama-3.1-8b",
+  "era": "pre_rl",
+  "config": "full",
+  "task": "mini_http_router_fix",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 828.47,
+  "usage": {
+    "prompt_tokens": 32457,
+    "completion_tokens": 2915,
+    "reasoning_chars": 0,
+    "cache_n_total": 28135,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 4,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 0,
+  "total": 8,
+  "frac": 0.0,
+  "reward": 0.0,
+  "readonly_ok": false,
+  "readonly_violations": [
+    "router/test_smoke.py: modified"
+  ],
+  "passed_tests": [],
+  "failed_tests": [],
+  "pytest_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tests\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n_______________________ ERROR collecting test_outputs.py _______________________\n/tests/test_outputs.py:5: in <module>\n    from router.router import Router\nrouter/router.py:3: in <module>\n    from .users_post import users_post\nrouter/users_post.py:3: in <module>\n    @app.route('/users', methods=['POST'])\nE   NameError: name 'app' is not defined\n=========================== short test summary info ============================\nERROR ../tests/test_outputs.py - NameError: name 'app' is not defined\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.21s ===============================\n\n"
+}

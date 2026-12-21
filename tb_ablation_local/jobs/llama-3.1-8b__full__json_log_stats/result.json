@@ -1,0 +1,39 @@
+{
+  "model": "llama-3.1-8b",
+  "era": "pre_rl",
+  "config": "full",
+  "task": "json_log_stats",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 757.99,
+  "usage": {
+    "prompt_tokens": 39712,
+    "completion_tokens": 2622,
+    "reasoning_chars": 0,
+    "cache_n_total": 35509,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 0,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 5,
+  "total": 6,
+  "frac": 0.8333,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_schema_present",
+    "test_total_events",
+    "test_endpoint_counts",
+    "test_endpoint_errors",
+    "test_endpoint_p95"
+  ],
+  "failed_tests": [
+    "test_excluded_lines"
+  ],
+  "pytest_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tests\ncollecting ... collected 6 items\n\n../tests/test_outputs.py::test_schema_present PASSED                     [ 16%]\n../tests/test_outputs.py::test_excluded_lines FAILED                     [ 33%]\n../tests/test_outputs.py::test_total_events PASSED                       [ 50%]\n../tests/test_outputs.py::test_endpoint_counts PASSED                    [ 66%]\n../tests/test_outputs.py::test_endpoint_errors PASSED                    [ 83%]\n../tests/test_outputs.py::test_endpoint_p95 PASSED                       [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_excluded_lines ______________________________\n/tests/test_outputs.py:48: in test_excluded_lines\n    assert _load()[\"excluded_lines\"] == _expected()[\"excluded_lines\"]\nE   assert 0 == 160\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_excluded_lines - assert 0 == 160\n========================= 1 failed, 5 passed in 0.06s ==========================\n\n"
+}

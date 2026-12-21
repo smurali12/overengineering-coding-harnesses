@@ -1,0 +1,39 @@
+{
+  "model": "qwen3-4b-2507",
+  "era": "modern_rl",
+  "config": "full",
+  "task": "markdown_toc_bugfix",
+  "stop_reason": "done",
+  "error": null,
+  "turns": 5,
+  "wall_sec": 208.64,
+  "usage": {
+    "prompt_tokens": 6959,
+    "completion_tokens": 1321,
+    "reasoning_chars": 0,
+    "cache_n_total": 5151,
+    "calls": 6,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 1,
+    "ctx_trimmed_turns": 0,
+    "ctx_overflow_events": 0
+  },
+  "passed": 2,
+  "total": 6,
+  "frac": 0.3333,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_basic_passes",
+    "test_requires_space_after_hashes"
+  ],
+  "failed_tests": [
+    "test_ignores_fenced_code_blocks",
+    "test_slugify_punctuation_and_hyphens",
+    "test_duplicate_headings_disambiguated",
+    "test_trailing_hashes_and_empty"
+  ],
+  "pytest_output": "/test_outputs.py::test_duplicate_headings_disambiguated FAILED   [ 66%]\n../tests/test_outputs.py::test_trailing_hashes_and_empty FAILED          [ 83%]\n../tests/test_outputs.py::test_requires_space_after_hashes PASSED        [100%]\n\n=================================== FAILURES ===================================\n_______________________ test_ignores_fenced_code_blocks ________________________\n/tests/test_outputs.py:14: in test_ignores_fenced_code_blocks\n    assert generate_toc(md) == \"- [Title](#title)\\n  - [Real Section](#real-section)\"\nE   AssertionError: assert '- [Title](#t...real-section)' == '- [Title](#t...real-section)'\nE     \nE       - [Title](#title)\nE     + - [not a heading](#not-a-heading)\nE     +   - [also not](#also-not)\nE     + - [tilde comment](#tilde-comment)\nE         - [Real Section](#real-section)\n_____________________ test_slugify_punctuation_and_hyphens _____________________\n/tests/test_outputs.py:19: in test_slugify_punctuation_and_hyphens\n    assert generate_toc(md) == \"  - [What's New: v2.0 & Beyond!](#whats-new-v20-beyond)\\n    - [API -- Reference](#api-reference)\"\nE   assert \"  - [What's ...---reference)\" == \"  - [What's ...pi-reference)\"\nE     \nE     -   - [What's New: v2.0 & Beyond!](#whats-new-v20-beyond)\nE     +   - [What's New: v2.0 & Beyond!](#what's-new:-v2.0-&-beyond!)\nE     ?                                       +     +   + ++       +\nE     -     - [API -- Reference](#api-reference)\nE     +     - [API -- Reference](#api----reference)\nE     ?                               +++\n____________________ test_duplicate_headings_disambiguated _____________________\n/tests/test_outputs.py:24: in test_duplicate_headings_disambiguated\n    assert generate_toc(md) == (\nE   AssertionError: assert '- [Overview]...etup](#setup)' == '- [Overview]...up](#setup-2)'\nE     \nE       - [Overview](#overview)\nE         - [Setup](#setup)\nE     -   - [Setup](#setup-1)\nE     ?                   --\nE     +   - [Setup](#setup)\nE     -     - [Setup](#setup-2)\nE     ?                     --\nE     +     - [Setup](#setup)\n________________________ test_trailing_hashes_and_empty ________________________\n/tests/test_outputs.py:34: in test_trailing_hashes_and_empty\n    assert generate_toc(\"## Section Two ##\\n\") == \"  - [Section Two](#section-two)\"\nE   AssertionError: assert '  - [Section...ction-two-##)' == '  - [Section...#section-two)'\nE     \nE     -   - [Section Two](#section-two)\nE     +   - [Section Two ##](#section-two-##)\nE     ?                 +++              +++\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_ignores_fenced_code_blocks - AssertionE...\nFAILED ../tests/test_outputs.py::test_slugify_punctuation_and_hyphens - asser...\nFAILED ../tests/test_outputs.py::test_duplicate_headings_disambiguated - Asse...\nFAILED ../tests/test_outputs.py::test_trailing_hashes_and_empty - AssertionEr...\n========================= 4 failed, 2 passed in 0.21s ==========================\n\n"
+}

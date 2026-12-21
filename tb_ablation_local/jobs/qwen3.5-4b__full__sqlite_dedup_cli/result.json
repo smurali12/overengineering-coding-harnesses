@@ -1,0 +1,39 @@
+{
+  "model": "qwen3.5-4b",
+  "era": "modern_rl",
+  "config": "full",
+  "task": "sqlite_dedup_cli",
+  "stop_reason": "max_turns",
+  "error": null,
+  "turns": 15,
+  "wall_sec": 1713.22,
+  "usage": {
+    "prompt_tokens": 49146,
+    "completion_tokens": 10870,
+    "reasoning_chars": 16897,
+    "cache_n_total": 29936,
+    "calls": 16,
+    "call_timeouts": 0,
+    "empty_content_after_reasoning": 0,
+    "multi_block_turns": 2,
+    "ctx_trimmed_turns": 28,
+    "ctx_overflow_events": 0
+  },
+  "passed": 2,
+  "total": 6,
+  "frac": 0.3333,
+  "reward": 0.0,
+  "readonly_ok": true,
+  "readonly_violations": [],
+  "passed_tests": [
+    "test_no_orphan_orders",
+    "test_amount_conservation"
+  ],
+  "failed_tests": [
+    "test_users_deduped_and_normalized",
+    "test_orders_reassigned",
+    "test_dates_iso",
+    "test_idempotent"
+  ],
+  "pytest_output": "f:\nE       [\nE           (...\nE     \nE     ...Full output truncated (27 lines hidden), use '-vv' to show\n____________________________ test_orders_reassigned ____________________________\n/tests/test_outputs.py:21: in test_orders_reassigned\n    assert by_id == {10: 1, 11: 1, 12: 1, 13: 2, 14: 2, 15: 6}\nE   AssertionError: assert {10: 1, 11: 3...4, 13: 2, ...} == {10: 1, 11: 1...1, 13: 2, ...}\nE     \nE     Omitting 3 identical items, use -vv to show\nE     Differing items:\nE     {11: 3} != {11: 1}\nE     {12: 4} != {12: 1}\nE     {14: 5} != {14: 2}\nE     ...\nE     \nE     ...Full output truncated (18 lines hidden), use '-vv' to show\n________________________________ test_dates_iso ________________________________\n/tests/test_outputs.py:26: in test_dates_iso\n    assert dates == {\nE   AssertionError: assert {10: '2025-01...14/2025', ...} == {10: '2025-01...5-02-14', ...}\nE     \nE     Omitting 2 identical items, use -vv to show\nE     Differing items:\nE     {11: '01/06/2025'} != {11: '2025-01-06'}\nE     {12: '2025/01/07'} != {12: '2025-01-07'}\nE     {13: '02/14/2025'} != {13: '2025-02-14'}\nE     {15: '2025/03/09'} != {15: '2025-03-09'}...\nE     \nE     ...Full output truncated (18 lines hidden), use '-vv' to show\n_______________________________ test_idempotent ________________________________\n/tests/test_outputs.py:50: in test_idempotent\n    assert subprocess.run([\"python3\", \"/app/dedup.py\", str(tmp_db)]).returncode == 0\nE   AssertionError: assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['python3', '/app/dedup.py', '/tmp/pytest-of-root/pytest-0/test_idempotent0/copy.db'], returncode=1).returncode\nE    +    where CompletedProcess(args=['python3', '/app/dedup.py', '/tmp/pytest-of-root/pytest-0/test_idempotent0/copy.db'], returncode=1) = <function run at 0x738f382dd580>(['python3', '/app/dedup.py', '/tmp/pytest-of-root/pytest-0/test_idempotent0/copy.db'])\nE    +      where <function run at 0x738f382dd580> = subprocess.run\n----------------------------- Captured stderr call -----------------------------\nTraceback (most recent call last):\n  File \"/app/dedup.py\", line 82, in <module>\n    run(sys.argv[1] if len(sys.argv) > 1 else '/app/users.db')\n  File \"/app/dedup.py\", line 52, in run\n    for row in cur.execute(f\"SELECT MIN(id), id FROM users WHERE id IN ({placeholders})\"):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.ProgrammingError: Incorrect number of bindings supplied. The current statement uses 1, and there are 0 supplied.\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_users_deduped_and_normalized - Assertio...\nFAILED ../tests/test_outputs.py::test_orders_reassigned - AssertionError: ass...\nFAILED ../tests/test_outputs.py::test_dates_iso - AssertionError: assert {10:...\nFAILED ../tests/test_outputs.py::test_idempotent - AssertionError: assert 1 == 0\n========================= 4 failed, 2 passed in 0.06s ==========================\n\n"
+}

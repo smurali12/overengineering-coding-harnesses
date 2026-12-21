@@ -1,0 +1,113 @@
+[
+ {
+  "harness": "claude",
+  "preset": "full",
+  "cli_version": "2.1.353",
+  "system_chars": 7293,
+  "system_blocks": [
+   "x-anthropic-billing-header: cc_version=2.1.353.ab1; cc_entrypoint=sdk-",
+   "You are a Claude agent, built on Anthropic's Claude Agent SDK.",
+   "\nYou are an agent working with the user toward their goals, using your"
+  ],
+  "tools": [
+   "Agent",
+   "Bash",
+   "Edit",
+   "ListAgents",
+   "Read",
+   "ReportFindings",
+   "ScheduleWakeup",
+   "Skill",
+   "ToolSearch",
+   "Workflow",
+   "Write"
+  ],
+  "checks": {
+   "stock prompt present": true,
+   "stock-only tools present": true,
+   "CLI version is pinned 2.1.353": true
+  }
+ },
+ {
+  "harness": "claude",
+  "preset": "bare",
+  "cli_version": "2.1.353",
+  "system_chars": 357,
+  "system_blocks": [
+   "x-anthropic-billing-header: cc_version=2.1.353.ab1; cc_entrypoint=sdk-",
+   "You are a Claude agent, built on Anthropic's Claude Agent SDK.",
+   "You are an autonomous agent working in a Linux environment through the"
+  ],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Read",
+   "Write"
+  ],
+  "checks": {
+   "bare prompt delivered verbatim": true,
+   "stock prompt absent": true,
+   "tools are exactly the bare set": true,
+   "no attribution reminder": true,
+   "CLI version is pinned 2.1.353": true
+  }
+ },
+ {
+  "harness": "codex",
+  "preset": "full",
+  "cli_version": "0.179.0",
+  "base_prompt_chars": 18141,
+  "developer_blocks": [
+   "You are Codex, an agent based on GPT-6. You and the user sha",
+   "<skills_instructions>",
+   "<permissions instructions>",
+   "<tools>",
+   "<multi_agent_role>You are `/root`, the primary agent in a te",
+   "<multi_agent_mode>Any earlier instruction enabling proactive"
+  ],
+  "tools": [
+   "functions.exec",
+   "functions.wait",
+   "functions.request_user_input_async",
+   "functions.send_message_to_user_async",
+   "functions.list_agent_models",
+   "clock.sleep",
+   "collaboration.followup_task",
+   "collaboration.interrupt_agent",
+   "collaboration.list_agents",
+   "collaboration.send_message",
+   "collaboration.spawn_agent",
+   "collaboration.wait_agent"
+  ],
+  "checks": {
+   "stock prompt present": true,
+   "stock-only tools present": true,
+   "CLI version is pinned 0.179.0": true
+  }
+ },
+ {
+  "harness": "codex",
+  "preset": "bare",
+  "cli_version": "0.179.0",
+  "base_prompt_chars": 220,
+  "developer_blocks": [
+   "You are an autonomous agent working in a Linux environment t",
+   "<permissions instructions>",
+   "<tools>"
+  ],
+  "tools": [
+   "functions.exec",
+   "functions.wait",
+   "functions.request_user_input_async",
+   "functions.send_message_to_user_async",
+   "clock.sleep"
+  ],
+  "checks": {
+   "bare prompt delivered verbatim": true,
+   "no multi-agent tools": true,
+   "no multi-agent or skills blocks": true,
+   "no plan tool": true,
+   "CLI version is pinned 0.179.0": true
+  }
+ }
+]
